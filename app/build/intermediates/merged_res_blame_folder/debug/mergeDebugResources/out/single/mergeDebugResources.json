@@ -1,13 +1,5 @@
 [
     {
-        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/drawable/ic_launcher_foreground.xml"
-    },
-    {
-        "merged": "com.lumora.learning.app-debug-31:/layout_activity_dashboard.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/layout/activity_dashboard.xml"
-    },
-    {
         "merged": "com.lumora.learning.app-debug-31:/layout_activity_main.xml.flat",
         "source": "com.lumora.learning.app-main-33:/layout/activity_main.xml"
     },
@@ -16,32 +8,28 @@
         "source": "com.lumora.learning.app-main-33:/drawable/btn_primary.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_lesson.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/drawable/ic_lesson.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable-xxhdpi_ic_lightbulb.png.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable-xxhdpi/ic_lightbulb.png"
     },
     {
-        "merged": "com.lumora.learning.app-debug-31:/layout_activity_settings.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/layout/activity_settings.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_lesson.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_lesson.xml"
     },
     {
         "merged": "com.lumora.learning.app-debug-31:/layout_activity_subject.xml.flat",
         "source": "com.lumora.learning.app-main-33:/layout/activity_subject.xml"
     },
     {
+        "merged": "com.lumora.learning.app-debug-31:/drawable-mdpi_ic_lightbulb.png.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable-mdpi/ic_lightbulb.png"
+    },
+    {
         "merged": "com.lumora.learning.app-debug-31:/layout_activity_progress.xml.flat",
         "source": "com.lumora.learning.app-main-33:/layout/activity_progress.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-31:/drawable_subject_tab_selected.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/drawable/subject_tab_selected.xml"
-    },
-    {
         "merged": "com.lumora.learning.app-debug-31:/mipmap-mdpi_ic_launcher.xml.flat",
         "source": "com.lumora.learning.app-main-33:/mipmap-mdpi/ic_launcher.xml"
-    },
-    {
-        "merged": "com.lumora.learning.app-debug-31:/layout_activity_game.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/layout/activity_game.xml"
     },
     {
         "merged": "com.lumora.learning.app-debug-31:/drawable_btn_outline.xml.flat",
@@ -64,20 +52,8 @@
         "source": "com.lumora.learning.app-main-33:/drawable/ic_settings.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-31:/drawable_subject_tab_unselected.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/drawable/subject_tab_unselected.xml"
-    },
-    {
-        "merged": "com.lumora.learning.app-debug-31:/layout_activity_quiz.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/layout/activity_quiz.xml"
-    },
-    {
         "merged": "com.lumora.learning.app-debug-31:/drawable_ic_home.xml.flat",
         "source": "com.lumora.learning.app-main-33:/drawable/ic_home.xml"
-    },
-    {
-        "merged": "com.lumora.learning.app-debug-31:/mipmap-xxhdpi_ic_launcher.xml.flat",
-        "source": "com.lumora.learning.app-main-33:/mipmap-xxhdpi/ic_launcher.xml"
     },
     {
         "merged": "com.lumora.learning.app-debug-31:/drawable_ic_progress.xml.flat",
@@ -86,5 +62,49 @@
     {
         "merged": "com.lumora.learning.app-debug-31:/mipmap-xxxhdpi_ic_launcher.xml.flat",
         "source": "com.lumora.learning.app-main-33:/mipmap-xxxhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/layout_activity_dashboard.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/layout/activity_dashboard.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/drawable-hdpi_ic_lightbulb.png.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable-hdpi/ic_lightbulb.png"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/layout_activity_settings.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/drawable-xhdpi_ic_lightbulb.png.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable-xhdpi/ic_lightbulb.png"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/drawable_subject_tab_selected.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/subject_tab_selected.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/drawable-xxxhdpi_ic_lightbulb.png.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable-xxxhdpi/ic_lightbulb.png"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/layout_activity_game.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/layout/activity_game.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/drawable_subject_tab_unselected.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/subject_tab_unselected.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/layout_activity_quiz.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/layout/activity_quiz.xml"
+    },
+    {
+        "merged": "com.lumora.learning.app-debug-31:/mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/mipmap-xxhdpi/ic_launcher.xml"
     }
 ]

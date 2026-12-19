@@ -32,6 +32,7 @@ drawable ic_game
 drawable ic_home
 drawable ic_launcher_foreground
 drawable ic_lesson
+drawable ic_lightbulb
 drawable ic_progress
 drawable ic_settings
 drawable subject_tab_selected

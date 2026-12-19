@@ -1,0 +1,149 @@
+# Learniq Android Application - External Dependencies & Build Tools
+# ==============================================================================
+# This file documents all external tools, SDKs, libraries, and dependencies
+# required to build and run the Learniq Android application.
+#
+# Project: Learniq - Inclusive Learning Platform for Students with Dyslexia
+# Package: com.lumora.learning
+# ==============================================================================
+
+# ----------------------------------------------------------------
+# BUILD SYSTEM
+# ----------------------------------------------------------------
+# Gradle Wrapper (used to build the project)
+gradle=9.9.3
+
+# Gradle Android Plugin
+com.android.tools.build:gradle=8.5.0
+
+# Kotlin Gradle Plugin
+org.jetbrains.kotlin:kotlin-gradle-plugin=1.8.20
+
+# ----------------------------------------------------------------
+# JDK / JVM
+# ----------------------------------------------------------------
+openjdk=17.0.21.1
+jvm.target=1.8
+
+# ----------------------------------------------------------------
+# ANDROID SDK
+# ----------------------------------------------------------------
+# Android SDK Build Tools
+android.build-tools=34.0.0
+
+# Android SDK Compile SDK
+android.compileSdk=34
+
+# Android SDK Minimum SDK
+android.minSdk=24
+
+# Android SDK Target SDK
+android.targetSdk=34
+
+# Android Platform
+android.platform=android-34
+
+# Android Platform-Tools
+android.platform-tools=37.0.1
+
+# ----------------------------------------------------------------
+# ANDROIDX LIBRARIES
+# ----------------------------------------------------------------
+androidx.core:core-ktx=1.12.0
+androidx.appcompat:appcompat=1.6.1
+androidx.cardview:cardview=1.0.0
+androidx.activity:activity-compose=1.9.0
+
+# ----------------------------------------------------------------
+# MATERIAL DESIGN
+# ----------------------------------------------------------------
+com.google.android.material:material=1.11.0
+
+# ----------------------------------------------------------------
+# ANDROID FRAMEWORK (built-in, not external dependencies)
+# ----------------------------------------------------------------
+# android.speech.tts.TextToSpeech - built into Android framework
+# androidx.appcompat.app.AppCompatActivity - part of androidx.appcompat
+# android.widget.* - part of Android framework
+# android.content.* - part of Android framework
+# android.os.* - part of Android framework
+# android.view.* - part of Android framework
+
+# ----------------------------------------------------------------
+# ASSETS
+# ----------------------------------------------------------------
+# questions.json - 99 educational questions imported from NEBQuestAndroid
+#   - physics: 33 questions
+#   - math: 33 questions
+#   - chemistry: 33 questions
+#   - biology: 0 questions (placeholder structure only)
+# Location: app/src/main/assets/questions.json
+
+# ----------------------------------------------------------------
+# RESOURCES
+# ----------------------------------------------------------------
+# Drawables (vector XML):
+#   - ic_lightbulb.xml, ic_search.xml, ic_voice.xml
+#   - ic_dashboard.xml, ic_accessibility.xml, ic_volume.xml, ic_offline.xml
+#   - ic_home.xml, ic_lesson.xml, ic_game.xml, ic_progress.xml, ic_settings.xml
+#   - subject_tab_selected.xml, subject_tab_unselected.xml
+#   - btn_primary.xml, btn_outline.xml
+#   - lesson_card_bg.xml, skeleton_card_bg.xml, partial_card_bg.xml
+#   - action_pill_bg.xml, preview_card_bg.xml, preview_thumbnail_bg.xml
+#   - slider_track.xml, slider_fill.xml, slider_thumb.xml
+#   - footer_pill_bg.xml, bottom_nav_bg.xml, progress_track.xml
+#   - voice_button_bg.xml, tab_selected_circle.xml, tab_unselected_circle.xml
+#   - card_illustration_bg.xml, skeleton_illustration_bg.xml, skeleton_line.xml
+#   - menu_pill_bg.xml, tab_bg.xml, progress_fill.xml
+# Location: app/src/main/res/drawable/
+
+# Layouts (XML):
+#   - activity_main.xml, activity_dashboard.xml, activity_subject.xml
+#   - activity_lesson.xml, activity_quiz.xml, activity_game.xml
+#   - activity_progress.xml, activity_settings.xml
+# Location: app/src/main/res/layout/
+
+# Values (XML):
+#   - colors.xml (light mode)
+#   - colors.xml (dark mode, in values-night/)
+#   - styles.xml
+#   - strings.xml
+# Location: app/src/main/res/values/
+
+# ----------------------------------------------------------------
+# DEVELOPMENT TOOLS (used in this environment)
+# ----------------------------------------------------------------
+# Android SDK Command-Line Tools
+android.sdk.command-line-tools=12.0
+
+# Android SDK Manager (sdkmanager)
+android.sdkmanager=12.0
+
+# Android Debug Bridge (adb)
+android.platform-tools.adb=37.0.1
+
+# Gradle Wrapper
+gradle-wrapper=9.9.3
+
+# Kotlin Compiler
+kotlin.compiler=1.8.20
+
+# Java Compiler (javac)
+javac=17
+
+# ----------------------------------------------------------------
+# NOTES
+# ----------------------------------------------------------------
+# This is an Android (Kotlin) project, not a Python project.
+# The requirements.txt format is used here for documentation purposes.
+#
+# To build:
+#   1. Install Android SDK with build-tools 34.0.0 and platform android-34
+#   2. Set ANDROID_SDK_ROOT environment variable
+#   3. Run: ./gradlew :app:assembleDebug
+#
+# To install on device:
+#   4. Run: adb install -r app/build/outputs/apk/debug/app-debug.apk
+#
+# To run:
+#   5. Run: adb shell am start -n com.lumora.learning/.MainActivity
