@@ -3,13 +3,13 @@ package com.lumora.learning
 import android.content.Intent
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
-import java.util.Locale
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import java.util.Locale
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
@@ -18,9 +18,18 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PreferencesManager.init(this)
+        applyTheme()
         setContentView(R.layout.activity_main)
         setupTTS()
         setupClicks()
+    }
+
+    private fun applyTheme() {
+        val isDark = PreferencesManager.isDarkMode()
+        AppCompatDelegate.setDefaultNightMode(
+            if (isDark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+        )
     }
 
     private fun setupTTS() {
@@ -34,34 +43,35 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun speak(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        if (PreferencesManager.isTtsEnabled()) {
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        }
     }
 
     private fun setupClicks() {
         // Bottom Navigation
         findViewById<LinearLayout>(R.id.nav_home).setOnClickListener {
-            // Already on home
             speak("Home screen")
         }
         findViewById<LinearLayout>(R.id.nav_lessons).setOnClickListener {
+            speak("Lessons")
             startActivity(Intent(this, LessonActivity::class.java).apply {
                 putExtra("subject", selectedSubject)
             })
-            speak("Lessons")
         }
         findViewById<LinearLayout>(R.id.nav_games).setOnClickListener {
+            speak("Games")
             startActivity(Intent(this, GameActivity::class.java).apply {
                 putExtra("subject", selectedSubject)
             })
-            speak("Games")
         }
         findViewById<LinearLayout>(R.id.nav_progress).setOnClickListener {
-            startActivity(Intent(this, ProgressActivity::class.java))
             speak("Progress")
+            startActivity(Intent(this, ProgressActivity::class.java))
         }
         findViewById<LinearLayout>(R.id.nav_settings).setOnClickListener {
-            startActivity(Intent(this, SettingsActivity::class.java))
             speak("Settings")
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
 
         // Subject Tabs
@@ -83,16 +93,16 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         // Quick Actions
         findViewById<Button>(R.id.btn_continue_lesson).setOnClickListener {
+            speak("Starting lesson for $selectedSubject")
             startActivity(Intent(this, LessonActivity::class.java).apply {
                 putExtra("subject", selectedSubject)
             })
-            speak("Starting lesson for $selectedSubject")
         }
         findViewById<Button>(R.id.btn_start_quiz).setOnClickListener {
+            speak("Starting quiz for $selectedSubject")
             startActivity(Intent(this, QuizActivity::class.java).apply {
                 putExtra("subject", selectedSubject)
             })
-            speak("Starting quiz for $selectedSubject")
         }
     }
 
@@ -100,7 +110,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         ids.forEachIndexed { index, id ->
             val btn = findViewById<Button>(id)
             val isSelected = names[index] == selected
-            // FIX: Use contrasting text color - white on selected, secondary on unselected
             btn.setTextColor(if (isSelected) {
                 resources.getColor(R.color.tab_selected_text_light, theme)
             } else {
@@ -110,7 +119,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
     }
 
-    // Theme toggle - FIX: Properly switch between light and dark
     fun toggleTheme(view: View) {
         val currentMode = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
         val newMode = if (currentMode == android.content.res.Configuration.UI_MODE_NIGHT_YES) {
@@ -118,6 +126,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         } else {
             AppCompatDelegate.MODE_NIGHT_YES
         }
+        PreferencesManager.setDarkMode(newMode == AppCompatDelegate.MODE_NIGHT_YES)
         AppCompatDelegate.setDefaultNightMode(newMode)
         recreate()
     }

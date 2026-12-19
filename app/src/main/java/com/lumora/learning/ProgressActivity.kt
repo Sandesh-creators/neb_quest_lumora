@@ -2,8 +2,8 @@ package com.lumora.learning
 
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
-import java.util.Locale
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 
 class ProgressActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
@@ -11,6 +11,7 @@ class ProgressActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PreferencesManager.init(this)
         setContentView(R.layout.activity_progress)
         setupTTS()
         speak("Here is your learning progress")
@@ -27,7 +28,9 @@ class ProgressActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun speak(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        if (PreferencesManager.isTtsEnabled()) {
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        }
     }
 
     override fun onDestroy() {

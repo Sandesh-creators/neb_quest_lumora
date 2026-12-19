@@ -5,13 +5,13 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
-import java.util.Locale
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 
 class QuizActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
@@ -23,8 +23,8 @@ class QuizActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PreferencesManager.init(this)
         setContentView(R.layout.activity_quiz)
-
         setupTTS()
 
         val subject = intent.getStringExtra("subject") ?: "Physics"
@@ -35,7 +35,7 @@ class QuizActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         // Load and shuffle questions for this subject
         val loader = QuestionLoader(this)
         loader.loadQuestions()
-        shuffledQuestions = loader.getShuffledQuestions(subject, 5) // 5 questions per quiz
+        shuffledQuestions = loader.getShuffledQuestions(subject, 5)
 
         findViewById<Button>(R.id.btn_back).setOnClickListener {
             tts?.stop()
@@ -81,7 +81,9 @@ class QuizActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun speak(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        if (PreferencesManager.isTtsEnabled()) {
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        }
     }
 
     private fun loadQuestion(index: Int) {

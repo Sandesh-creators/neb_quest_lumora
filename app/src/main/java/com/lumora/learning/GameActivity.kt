@@ -5,12 +5,12 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
-import java.util.Locale
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 import kotlin.random.Random
 
 class GameActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
@@ -22,6 +22,7 @@ class GameActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PreferencesManager.init(this)
         setContentView(R.layout.activity_game)
         setupTTS()
 
@@ -73,7 +74,9 @@ class GameActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun speak(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        if (PreferencesManager.isTtsEnabled()) {
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        }
     }
 
     private fun generateQuestion() {

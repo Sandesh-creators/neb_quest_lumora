@@ -3,13 +3,13 @@ package com.lumora.learning
 import android.content.Intent
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
-import java.util.Locale
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 
 class SubjectActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
@@ -18,6 +18,7 @@ class SubjectActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PreferencesManager.init(this)
         setContentView(R.layout.activity_subject)
         setupTTS()
 
@@ -74,7 +75,9 @@ class SubjectActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun speak(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        if (PreferencesManager.isTtsEnabled()) {
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
+        }
     }
 
     override fun onDestroy() {
