@@ -38,8 +38,8 @@
 25-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:10:9-43
 26        android:label="@string/app_name"
 26-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:11:9-41
-27        android:theme="@style/LearningLightTheme" >
-27-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:12:9-50
+27        android:theme="@style/Theme.Learniq.Light" >
+27-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:12:9-51
 28        <activity
 28-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:14:9-22:20
 29            android:name="com.lumora.learning.MainActivity"

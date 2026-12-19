@@ -2,127 +2,139 @@ package com.lumora.learning
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.Gravity
-import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import android.graphics.Color
+import kotlin.random.Random
 
 class GameActivity : AppCompatActivity() {
     private var score = 0
-    
+    private var questionsAnswered = 0
+    private val maxQuestions = 5
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
-        val gameType = intent.getStringExtra("game") ?: "equation_builder"
-        
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.setBackgroundColor(Color.parseColor("#FFF5F5F0"))
-        layout.setPadding(24, 24, 24, 24)
-        layout.gravity = Gravity.CENTER
-        
-        val titleTv = TextView(this)
-        titleTv.text = gameType.replace("_", " ").capitalize()
-        titleTv.textSize = 28f
-        titleTv.setTextColor(Color.parseColor("#FF1F2937"))
-        titleTv.typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
-        titleTv.gravity = Gravity.CENTER
-        
-        val scoreTv = TextView(this)
-        scoreTv.text = "Score: $score"
-        scoreTv.textSize = 20f
-        scoreTv.setTextColor(Color.parseColor("#FF3B82F6"))
-        scoreTv.typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
-        scoreTv.gravity = Gravity.CENTER
-        
-        val questionTv = TextView(this)
-        questionTv.text = "3 + ___ = 10"
-        questionTv.textSize = 32f
-        questionTv.setTextColor(Color.parseColor("#FF3B82F6"))
-        questionTv.typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
-        questionTv.gravity = Gravity.CENTER
-        
-        val optionsRow = LinearLayout(this)
-        optionsRow.orientation = LinearLayout.HORIZONTAL
-        optionsRow.gravity = Gravity.CENTER
-        
-        listOf("5", "6", "7", "8").forEach { answer ->
-            val btn = Button(this)
-            btn.text = answer
-            btn.setTextColor(Color.parseColor("#FFFFFF"))
-            btn.setBackgroundColor(Color.parseColor("#FF3B82F6"))
-            btn.setPadding(24, 16, 24, 16)
+        setContentView(R.layout.activity_game)
+
+        val subject = intent.getStringExtra("subject") ?: "General"
+        findViewById<TextView>(R.id.tv_game_title).text = "$subject Challenge"
+
+        updateScoreDisplay()
+        generateQuestion()
+
+        val buttons = listOf(
+            findViewById<Button>(R.id.btn_option_a),
+            findViewById<Button>(R.id.btn_option_b),
+            findViewById<Button>(R.id.btn_option_c),
+            findViewById<Button>(R.id.btn_option_d)
+        )
+
+        buttons.forEachIndexed { index, btn ->
             btn.setOnClickListener {
-                if (answer == "7") {
-                    score += 10
-                    scoreTv.text = "Score: $score"
-                    questionTv.text = "✅ Correct!"
-                    questionTv.setTextColor(Color.parseColor("#FF10B981"))
-                    optionsRow.removeView(btn)
-                    if (optionsRow.childCount == 0) {
-                        showGameOver(layout)
-                    }
-                } else {
-                    btn.setBackgroundColor(Color.parseColor("#FFEF4444"))
-                }
+                checkAnswer(index, btn)
             }
-            optionsRow.addView(btn)
         }
-        
-        layout.addView(titleTv)
-        layout.addView(scoreTv)
-        layout.addView(questionTv)
-        layout.addView(optionsRow)
-        
-        setContentView(layout)
-    }
-    
-    private fun showGameOver(layout: LinearLayout) {
-        layout.removeAllViews()
-        
-        val iconTv = TextView(this)
-        iconTv.text = "🎉"
-        iconTv.textSize = 64f
-        iconTv.gravity = Gravity.CENTER
-        
-        val titleTv = TextView(this)
-        titleTv.text = "Game Complete!"
-        titleTv.textSize = 28f
-        titleTv.setTextColor(Color.parseColor("#FF1F2937"))
-        titleTv.typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
-        titleTv.gravity = Gravity.CENTER
-        
-        val scoreTv = TextView(this)
-        scoreTv.text = "Final Score: $score"
-        scoreTv.textSize = 20f
-        scoreTv.setTextColor(Color.parseColor("#FF3B82F6"))
-        scoreTv.typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
-        scoreTv.gravity = Gravity.CENTER
-        
-        val playBtn = Button(this)
-        playBtn.text = "Play Again"
-        playBtn.setTextColor(Color.parseColor("#FFFFFF"))
-        playBtn.setBackgroundColor(Color.parseColor("#FF3B82F6"))
-        playBtn.setPadding(24, 12, 24, 12)
-        playBtn.setOnClickListener {
+
+        findViewById<Button>(R.id.btn_play_again).setOnClickListener {
             score = 0
-            recreate()
+            questionsAnswered = 0
+            findViewById<LinearLayout>(R.id.result_container).visibility = android.view.View.GONE
+            findViewById<LinearLayout>(R.id.options_container).visibility = android.view.View.VISIBLE
+            updateScoreDisplay()
+            generateQuestion()
         }
-        
-        val doneBtn = Button(this)
-        doneBtn.text = "Done"
-        doneBtn.setTextColor(Color.parseColor("#FF3B82F6"))
-        doneBtn.setBackgroundColor(Color.parseColor("#FFEFF6FF"))
-        doneBtn.setPadding(24, 12, 24, 12)
-        doneBtn.setOnClickListener { finish() }
-        
-        layout.addView(iconTv)
-        layout.addView(titleTv)
-        layout.addView(scoreTv)
-        layout.addView(playBtn)
-        layout.addView(doneBtn)
+
+        findViewById<Button>(R.id.btn_game_done).setOnClickListener {
+            finish()
+        }
+    }
+
+    private fun generateQuestion() {
+        val a = Random.nextInt(1, 10)
+        val b = Random.nextInt(1, 10)
+        val correct = a + b
+
+        findViewById<TextView>(R.id.tv_question).text = "$a + ? = $correct"
+        findViewById<LinearLayout>(R.id.result_container).visibility = android.view.View.GONE
+        findViewById<LinearLayout>(R.id.options_container).visibility = android.view.View.VISIBLE
+
+        val buttons = listOf(
+            findViewById<Button>(R.id.btn_option_a),
+            findViewById<Button>(R.id.btn_option_b),
+            findViewById<Button>(R.id.btn_option_c),
+            findViewById<Button>(R.id.btn_option_d)
+        )
+
+        // Reset buttons
+        buttons.forEach { b ->
+            b.setBackgroundResource(R.drawable.btn_primary)
+            b.setTextColor(android.graphics.Color.WHITE)
+            b.isEnabled = true
+        }
+
+        // Correct answer at random position
+        val correctPos = Random.nextInt(0, 4)
+        val wrongAnswers = listOf(correct - 2, correct + 1, correct - 1, correct + 2)
+            .filter { it > 0 && it != correct }
+            .distinct()
+            .take(3)
+
+        var wrongIdx = 0
+        for (i in buttons.indices) {
+            if (i == correctPos) {
+                buttons[i].tag = "correct"
+                buttons[i].text = correct.toString()
+            } else {
+                val wrongVal = if (wrongIdx < wrongAnswers.size) wrongAnswers[wrongIdx] else correct + 3 + wrongIdx
+                buttons[i].tag = "wrong"
+                buttons[i].text = wrongVal.toString()
+                wrongIdx++
+            }
+        }
+    }
+
+    private fun checkAnswer(selectedIndex: Int, btn: Button) {
+        val buttons = listOf(
+            findViewById<Button>(R.id.btn_option_a),
+            findViewById<Button>(R.id.btn_option_b),
+            findViewById<Button>(R.id.btn_option_c),
+            findViewById<Button>(R.id.btn_option_d)
+        )
+
+        buttons.forEach { b -> b.isEnabled = false }
+
+        if (btn.tag == "correct") {
+            score += 10
+            btn.setBackgroundResource(android.R.drawable.btn_default)
+            btn.setTextColor(getColor(R.color.accent_success))
+            Toast.makeText(this, "Correct!", Toast.LENGTH_SHORT).show()
+        } else {
+            btn.setTextColor(getColor(R.color.text_secondary_light))
+            // Show correct answer
+            buttons.first { it.tag == "correct" }.setTextColor(getColor(R.color.accent_success))
+            Toast.makeText(this, "Incorrect!", Toast.LENGTH_SHORT).show()
+        }
+
+        questionsAnswered++
+        updateScoreDisplay()
+
+        if (questionsAnswered >= maxQuestions) {
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                findViewById<LinearLayout>(R.id.options_container).visibility = android.view.View.GONE
+                findViewById<LinearLayout>(R.id.result_container).visibility = android.view.View.VISIBLE
+                findViewById<TextView>(R.id.tv_game_result).text = "Game Complete!"
+                findViewById<TextView>(R.id.tv_final_score).text = "Final Score: $score / ${maxQuestions * 10}"
+            }, 800)
+        } else {
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                generateQuestion()
+            }, 1200)
+        }
+    }
+
+    private fun updateScoreDisplay() {
+        findViewById<TextView>(R.id.tv_score).text = "Score: $score"
     }
 }

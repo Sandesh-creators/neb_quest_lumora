@@ -2,79 +2,60 @@ package com.lumora.learning
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.Gravity
 import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import android.graphics.Color
 
 class LessonActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
-        val lessonTitle = intent.getStringExtra("lesson") ?: "Lesson"
-        
-        val scrollView = ScrollView(this)
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.setBackgroundColor(Color.parseColor("#FFF5F5F0"))
-        layout.setPadding(24, 24, 24, 24)
-        
-        val headerRow = LinearLayout(this)
-        headerRow.orientation = LinearLayout.HORIZONTAL
-        headerRow.gravity = Gravity.CENTER_VERTICAL
-        
-        val backBtn = Button(this)
-        backBtn.text = "←"
-        backBtn.setTextColor(Color.parseColor("#FF3B82F6"))
-        backBtn.setBackgroundColor(Color.parseColor("#FFEFF6FF"))
-        backBtn.setPadding(16, 8, 16, 8)
-        backBtn.setOnClickListener { finish() }
-        
-        val titleTv = TextView(this)
-        titleTv.text = lessonTitle
-        titleTv.textSize = 24f
-        titleTv.setTextColor(Color.parseColor("#FF1F2937"))
-        titleTv.typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
-        
-        headerRow.addView(backBtn)
-        headerRow.addView(titleTv)
-        
-        val steps = listOf(
-            "Step 1: Introduction to the concept",
-            "Step 2: Key principles explained",
-            "Step 3: Worked example",
-            "Step 4: Practice exercise"
-        )
-        
-        for (step in steps) {
-            val stepTv = TextView(this)
-            stepTv.text = step
-            stepTv.textSize = 16f
-            stepTv.setTextColor(Color.parseColor("#FF4B5563"))
-            stepTv.setPadding(16, 8, 16, 8)
-            stepTv.setBackgroundColor(Color.parseColor("#FFFFFFFF"))
-            layout.addView(stepTv)
+        setContentView(R.layout.activity_lesson)
+
+        val lesson = intent.getStringExtra("lesson") ?: "Lesson"
+        val subject = intent.getStringExtra("subject") ?: "General"
+
+        findViewById<TextView>(R.id.tv_lesson_title).text = lesson
+        findViewById<TextView>(R.id.tv_lesson_subtitle).text = "$subject • Interactive"
+
+        val content = when (lesson) {
+            "Introduction to Forces" -> """
+Forces are pushes or pulls that can change the motion of an object.
+
+Key concepts:
+• A force has both magnitude and direction
+• Forces are measured in Newtons (N)
+• Contact forces require physical contact
+• Non-contact forces (like gravity) act at a distance
+
+Net force is the sum of all forces acting on an object.
+            """.trimIndent()
+            "Newton's Laws of Motion" -> """
+Newton's Three Laws of Motion:
+
+1. First Law (Inertia): An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an unbalanced force.
+
+2. Second Law (F=ma): Force equals mass times acceleration. The acceleration of an object is directly proportional to the net force and inversely proportional to its mass.
+
+3. Third Law (Action-Reaction): For every action, there is an equal and opposite reaction.
+            """.trimIndent()
+            else -> """
+Welcome to this interactive lesson on $lesson.
+
+This lesson will guide you through the key concepts with step-by-step explanations and interactive examples.
+
+Tap "Take Knowledge Check" when you're ready to test your understanding.
+            """.trimIndent()
         }
-        
-        val quizBtn = Button(this)
-        quizBtn.text = "Take Knowledge Check"
-        quizBtn.setTextColor(Color.parseColor("#FFFFFF"))
-        quizBtn.setBackgroundColor(Color.parseColor("#FF3B82F6"))
-        quizBtn.setPadding(24, 16, 24, 16)
-        quizBtn.setOnClickListener {
-            val intent = Intent(this, QuizActivity::class.java)
-            intent.putExtra("lesson", lessonTitle)
-            startActivity(intent)
+
+        findViewById<TextView>(R.id.tv_content).text = content
+
+        findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
+        findViewById<Button>(R.id.btn_knowledge_check).setOnClickListener {
+            startActivity(Intent(this, QuizActivity::class.java).apply {
+                putExtra("lesson", lesson)
+                putExtra("subject", subject)
+            })
         }
-        
-        layout.addView(headerRow)
-        layout.addView(quizBtn)
-        
-        scrollView.addView(layout)
-        setContentView(scrollView)
     }
 }

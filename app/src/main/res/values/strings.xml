@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Inclusive Learning Platform</string>
+    <string name="app_name">Learniq</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_lessons">Lessons</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_settings">Settings</string>
 </resources>
