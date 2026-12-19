@@ -1,162 +1,158 @@
 [
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_launcher_foreground.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_lesson_card_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/lesson_card_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_home.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_home.xml"
+        "merged": "com.lumora.learning.app-debug-31:/layout_activity_main.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/layout/activity_main.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_voice.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_voice.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_lightbulb.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_lightbulb.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_progress_fill.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/progress_fill.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_partial_card_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/partial_card_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_voice_button_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/voice_button_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_offline.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_offline.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/mipmap-xhdpi_ic_launcher.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/mipmap-xhdpi/ic_launcher.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_menu_pill_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/menu_pill_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_preview_card_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/preview_card_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_search.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_search.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/layout_activity_main.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/layout/activity_main.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_voice_button_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/voice_button_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_slider_fill.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/slider_fill.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_slider_track.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/slider_track.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_offline.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_offline.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_slider_fill.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/slider_fill.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_card_illustration_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/card_illustration_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_card_illustration_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/card_illustration_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_search.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_search.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_bottom_nav_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/bottom_nav_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/mipmap-xxxhdpi_ic_launcher.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/mipmap-xxxhdpi/ic_launcher.xml"
+        "merged": "com.lumora.learning.app-debug-31:/mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/mipmap-mdpi/ic_launcher.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_lightbulb.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_lightbulb.xml"
+        "merged": "com.lumora.learning.app-debug-31:/mipmap-xhdpi_ic_launcher.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/mipmap-xhdpi/ic_launcher.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_progress.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_progress.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_lessons.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_lessons.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_tab_selected_circle.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/tab_selected_circle.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_tab_selected_circle.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/tab_selected_circle.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_skeleton_line.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/skeleton_line.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_action_pill_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/action_pill_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_volume.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_volume.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_home.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_home.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_skeleton_card_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/skeleton_card_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_progress.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_progress.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_menu_pill_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/menu_pill_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_tab_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/tab_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_games.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_games.xml"
+        "merged": "com.lumora.learning.app-debug-31:/mipmap-xxxhdpi_ic_launcher.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/mipmap-xxxhdpi/ic_launcher.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_progress_track.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/progress_track.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_slider_track.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/slider_track.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_skeleton_card_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/skeleton_card_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_skeleton_illustration_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/skeleton_illustration_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_slider_thumb.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/slider_thumb.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_preview_thumbnail_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/preview_thumbnail_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_skeleton_illustration_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/skeleton_illustration_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/mipmap-hdpi_ic_launcher.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/mipmap-hdpi/ic_launcher.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_progress_fill.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/progress_fill.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_lesson_card_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/lesson_card_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_preview_thumbnail_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/preview_thumbnail_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_accessibility.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_accessibility.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_accessibility.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_accessibility.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_tab_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/tab_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_dashboard.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_dashboard.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_ai_guide.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_ai_guide.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_footer_pill_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/footer_pill_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_partial_card_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/partial_card_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_ai_guide.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_ai_guide.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_bottom_nav_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/bottom_nav_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_volume.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_volume.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_dashboard.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_dashboard.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_games.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_games.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_action_pill_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/action_pill_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_tab_unselected_circle.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/tab_unselected_circle.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_tab_unselected_circle.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/tab_unselected_circle.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_preview_card_bg.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/preview_card_bg.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_footer_pill_bg.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/footer_pill_bg.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_skeleton_line.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/skeleton_line.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/mipmap-xxhdpi_ic_launcher.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/mipmap-xxhdpi/ic_launcher.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_progress_track.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/progress_track.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_slider_thumb.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/slider_thumb.xml"
+        "merged": "com.lumora.learning.app-debug-31:/drawable_ic_voice.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/drawable/ic_voice.xml"
     },
     {
-        "merged": "com.lumora.learning.app-debug-21:/mipmap-mdpi_ic_launcher.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/mipmap-mdpi/ic_launcher.xml"
-    },
-    {
-        "merged": "com.lumora.learning.app-debug-21:/drawable_ic_lessons.xml.flat",
-        "source": "com.lumora.learning.app-main-23:/drawable/ic_lessons.xml"
+        "merged": "com.lumora.learning.app-debug-31:/mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "com.lumora.learning.app-main-33:/mipmap-xxhdpi/ic_launcher.xml"
     }
 ]

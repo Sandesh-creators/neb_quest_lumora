@@ -112,6 +112,7 @@
 
                 <!-- Search Bar -->
                 <LinearLayout
+                    android:id="@+id/search_bar_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -162,6 +163,7 @@
                         android:layout_height="0dp" />
 
                     <LinearLayout
+                        android:id="@+id/voice_search_container"
                         android:layout_width="44dp"
                         android:layout_height="44dp"
                         android:background="@drawable/voice_button_bg"
@@ -193,6 +195,7 @@
 
                         <!-- Dashboard -->
                         <LinearLayout
+                            android:id="@+id/menu_dashboard"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
@@ -225,6 +228,7 @@
 
                         <!-- Accessibility Settings -->
                         <LinearLayout
+                            android:id="@+id/menu_accessibility_settings"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
@@ -259,6 +263,7 @@
 
                         <!-- Audio Mode -->
                         <LinearLayout
+                            android:id="@+id/menu_audio_mode"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
@@ -293,6 +298,7 @@
 
                         <!-- Offline Lab -->
                         <LinearLayout
+                            android:id="@+id/menu_offline_lab"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
@@ -346,6 +352,7 @@
                             android:padding="4dp">
 
                             <LinearLayout
+                                android:id="@+id/tab_physics"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
@@ -382,6 +389,7 @@
                                 android:layout_height="0dp" />
 
                             <LinearLayout
+                                android:id="@+id/tab_chemistry"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
@@ -417,6 +425,7 @@
                                 android:layout_height="0dp" />
 
                             <LinearLayout
+                                android:id="@+id/tab_mathematics"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
@@ -452,6 +461,7 @@
                                 android:layout_height="0dp" />
 
                             <LinearLayout
+                                android:id="@+id/tab_biology"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
@@ -506,6 +516,7 @@
 
                         <!-- Loaded Card -->
                         <LinearLayout
+                            android:id="@+id/card_physics"
                             android:layout_width="160dp"
                             android:layout_height="200dp"
                             android:background="@drawable/lesson_card_bg"
@@ -571,6 +582,7 @@
 
                         <!-- Skeleton Card -->
                         <LinearLayout
+                            android:id="@+id/card_skeleton"
                             android:layout_width="160dp"
                             android:layout_height="200dp"
                             android:background="@drawable/skeleton_card_bg"
@@ -625,6 +637,7 @@
 
                         <!-- Partial Card -->
                         <LinearLayout
+                            android:id="@+id/card_biology"
                             android:layout_width="120dp"
                             android:layout_height="200dp"
                             android:background="@drawable/partial_card_bg"
@@ -676,6 +689,7 @@
                     android:gravity="center">
 
                     <LinearLayout
+                        android:id="@+id/action_pill_container"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/action_pill_bg"
@@ -725,11 +739,13 @@
                             android:orientation="vertical">
 
                             <View
+                                android:id="@+id/slider_track"
                                 android:layout_width="60dp"
                                 android:layout_height="6dp"
                                 android:background="@drawable/progress_track" />
 
                             <View
+                                android:id="@+id/slider_fill"
                                 android:layout_width="47dp"
                                 android:layout_height="6dp"
                                 android:background="@drawable/progress_fill" />
@@ -820,12 +836,14 @@
                         android:paddingEnd="20dp">
 
                         <View
+                            android:id="@+id/slider_track_preview"
                             android:layout_width="0dp"
                             android:layout_height="8dp"
                             android:layout_weight="1"
                             android:background="@drawable/slider_track" />
 
                         <View
+                            android:id="@+id/slider_fill_preview"
                             android:layout_width="65dp"
                             android:layout_height="8dp"
                             android:background="@drawable/slider_fill" />
@@ -835,6 +853,7 @@
                             android:layout_height="0dp" />
 
                         <View
+                            android:id="@+id/slider_thumb"
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:background="@drawable/slider_thumb" />
@@ -873,6 +892,7 @@
 
                 <!-- Bottom Navigation -->
                 <LinearLayout
+                    android:id="@+id/bottom_nav_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
@@ -894,7 +914,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:tag="Home">
 
                             <ImageView
                                 android:layout_width="22dp"
@@ -924,7 +945,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:tag="Lessons">
 
                             <ImageView
                                 android:layout_width="22dp"
@@ -953,7 +975,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:tag="Games">
 
                             <ImageView
                                 android:layout_width="22dp"
@@ -982,7 +1005,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:tag="Progress">
 
                             <ImageView
                                 android:layout_width="22dp"
@@ -1011,7 +1035,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:tag="AI Guide">
 
                             <ImageView
                                 android:layout_width="22dp"

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.lumora.learning.app-mergeDebugResources-19:/values-en-rAU/values-en-rAU.xml",
+            "outputFile": "com.lumora.learning.app-mergeDebugResources-29:/values-en-rAU/values-en-rAU.xml",
             "map": [
                 {
                     "source": "/home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/res/values-en-rAU/values-en-rAU.xml",

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.lumora.learning.app-mergeDebugResources-19:/values-ldltr-v21/values-ldltr-v21.xml",
+            "outputFile": "com.lumora.learning.app-mergeDebugResources-29:/values-ldltr-v21/values-ldltr-v21.xml",
             "map": [
                 {
                     "source": "/home/sandesh/.gradle/caches/transforms-4/dd9073f5cdd05d79782c16e3b55669ad/transformed/appcompat-1.6.1/res/values-ldltr-v21/values-ldltr-v21.xml",
