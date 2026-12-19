@@ -19,7 +19,6 @@
     <uses-permission android:name="com.lumora.learning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
-        android:name="com.lumora.learning.LumoraApp"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
