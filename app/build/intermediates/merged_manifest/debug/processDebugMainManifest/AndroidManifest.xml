@@ -10,7 +10,6 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <permission
         android:name="com.lumora.learning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -25,14 +24,11 @@
         android:extractNativeLibs="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/LumoraTheme"
-        android:usesCleartextTraffic="true" >
+        android:theme="@style/LearningLightTheme" >
         <activity
             android:name="com.lumora.learning.MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" >
+            android:label="@string/app_name" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -41,46 +37,25 @@
         </activity>
         <activity
             android:name="com.lumora.learning.DashboardActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
         <activity
             android:name="com.lumora.learning.SubjectActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
         <activity
             android:name="com.lumora.learning.LessonActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
         <activity
             android:name="com.lumora.learning.QuizActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
         <activity
             android:name="com.lumora.learning.GameActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
         <activity
             android:name="com.lumora.learning.ProgressActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
         <activity
             android:name="com.lumora.learning.SettingsActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/LumoraTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"
