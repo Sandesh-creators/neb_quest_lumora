@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-29:12
-INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-29:12
-INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-29:12
-INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-29:12
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-78:12
+INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-78:12
+INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-78:12
+INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:2:1-78:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/sandesh/.gradle/caches/transforms-4/82cbf76fda97a92c13bb94081ff82bf4/transformed/jetified-appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.appcompat:appcompat:1.6.1] /home/sandesh/.gradle/caches/transforms-4/dd9073f5cdd05d79782c16e3b55669ad/transformed/appcompat-1.6.1/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.fragment:fragment:1.3.6] /home/sandesh/.gradle/caches/transforms-4/43ea47dd4d9a8fdb484489480490d1c0/transformed/fragment-1.3.6/AndroidManifest.xml:17:1-24:12
@@ -55,8 +55,8 @@ ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:7:5-71
 	android:name
 		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:7:22-68
 application
-ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:9:5-28:19
-INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:9:5-28:19
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:9:5-77:19
+INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:9:5-77:19
 MERGED from [androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.core:core:1.12.0] /home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/AndroidManifest.xml:28:5-89
@@ -103,6 +103,90 @@ category#android.intent.category.LAUNCHER
 ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:24:17-77
 	android:name
 		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:24:27-74
+activity#com.lumora.learning.DashboardActivity
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:28:9-33:58
+	android:label
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:30:13-45
+	android:windowSoftInputMode
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:33:13-55
+	android:exported
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:31:13-37
+	android:theme
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:32:13-47
+	android:name
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:29:13-46
+activity#com.lumora.learning.SubjectActivity
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:35:9-40:58
+	android:label
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:37:13-45
+	android:windowSoftInputMode
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:40:13-55
+	android:exported
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:38:13-37
+	android:theme
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:39:13-47
+	android:name
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:36:13-44
+activity#com.lumora.learning.LessonActivity
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:42:9-47:58
+	android:label
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:44:13-45
+	android:windowSoftInputMode
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:47:13-55
+	android:exported
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:45:13-37
+	android:theme
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:46:13-47
+	android:name
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:43:13-43
+activity#com.lumora.learning.QuizActivity
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:49:9-54:58
+	android:label
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:51:13-45
+	android:windowSoftInputMode
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:54:13-55
+	android:exported
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:52:13-37
+	android:theme
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:53:13-47
+	android:name
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:50:13-41
+activity#com.lumora.learning.GameActivity
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:56:9-61:58
+	android:label
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:58:13-45
+	android:windowSoftInputMode
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:61:13-55
+	android:exported
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:59:13-37
+	android:theme
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:60:13-47
+	android:name
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:57:13-41
+activity#com.lumora.learning.ProgressActivity
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:63:9-68:58
+	android:label
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:65:13-45
+	android:windowSoftInputMode
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:68:13-55
+	android:exported
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:66:13-37
+	android:theme
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:67:13-47
+	android:name
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:64:13-45
+activity#com.lumora.learning.SettingsActivity
+ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:70:9-75:58
+	android:label
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:72:13-45
+	android:windowSoftInputMode
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:75:13-55
+	android:exported
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:73:13-37
+	android:theme
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:74:13-47
+	android:name
+		ADDED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:71:13-45
 uses-sdk
 INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml

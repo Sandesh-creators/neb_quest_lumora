@@ -1,8 +1,0 @@
-com.inclusivelearning.app-pngs-0 /mnt/GameDrive/neb_quest/app/build/generated/res/pngs/debug
-com.inclusivelearning.app-updated_navigation_xml-1 /mnt/GameDrive/neb_quest/app/build/generated/updated_navigation_xml/debug
-com.inclusivelearning.app-packageDebugResources-2 /mnt/GameDrive/neb_quest/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
-com.inclusivelearning.app-packageDebugResources-3 /mnt/GameDrive/neb_quest/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-com.inclusivelearning.app-debug-4 /mnt/GameDrive/neb_quest/app/build/intermediates/merged_res/debug/mergeDebugResources
-com.inclusivelearning.app-debug-5 /mnt/GameDrive/neb_quest/app/src/debug/res
-com.inclusivelearning.app-main-6 /mnt/GameDrive/neb_quest/app/src/main/res
-gradleHome-0 /home/sandesh/.gradle
