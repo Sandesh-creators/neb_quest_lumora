@@ -18,6 +18,10 @@
     <color name="physics">#8B5CF6</color>
     <color name="surface_dark">#121626</color>
     <color name="surface_light">#FFFFFF</color>
+    <color name="tab_selected_text_dark">#FFFFFF</color>
+    <color name="tab_selected_text_light">#FFFFFF</color>
+    <color name="tab_unselected_text_dark">#9CA3AF</color>
+    <color name="tab_unselected_text_light">#6B7280</color>
     <color name="text_primary_dark">#F8FAFC</color>
     <color name="text_primary_light">#1F2937</color>
     <color name="text_secondary_dark">#CBD5E1</color>

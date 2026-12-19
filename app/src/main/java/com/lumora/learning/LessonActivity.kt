@@ -5,57 +5,61 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class LessonActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lesson)
 
-        val lesson = intent.getStringExtra("lesson") ?: "Lesson"
-        val subject = intent.getStringExtra("subject") ?: "General"
+        val subject = intent.getStringExtra("subject") ?: "Physics"
 
-        findViewById<TextView>(R.id.tv_lesson_title).text = lesson
-        findViewById<TextView>(R.id.tv_lesson_subtitle).text = "$subject • Interactive"
+        val chapter = LessonContent.getChapter(subject)
 
-        val content = when (lesson) {
-            "Introduction to Forces" -> """
-Forces are pushes or pulls that can change the motion of an object.
+        findViewById<TextView>(R.id.tv_lesson_title).text = if (chapter != null) chapter.chapter else "$subject Lesson"
+        findViewById<TextView>(R.id.tv_lesson_subtitle).text = "$subject • Interactive Learning"
 
-Key concepts:
-• A force has both magnitude and direction
-• Forces are measured in Newtons (N)
-• Contact forces require physical contact
-• Non-contact forces (like gravity) act at a distance
-
-Net force is the sum of all forces acting on an object.
-            """.trimIndent()
-            "Newton's Laws of Motion" -> """
-Newton's Three Laws of Motion:
-
-1. First Law (Inertia): An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an unbalanced force.
-
-2. Second Law (F=ma): Force equals mass times acceleration. The acceleration of an object is directly proportional to the net force and inversely proportional to its mass.
-
-3. Third Law (Action-Reaction): For every action, there is an equal and opposite reaction.
-            """.trimIndent()
-            else -> """
-Welcome to this interactive lesson on $lesson.
-
-This lesson will guide you through the key concepts with step-by-step explanations and interactive examples.
-
-Tap "Take Knowledge Check" when you're ready to test your understanding.
-            """.trimIndent()
-        }
-
+        val content = buildLessonContent(subject, chapter)
         findViewById<TextView>(R.id.tv_content).text = content
 
         findViewById<Button>(R.id.btn_back).setOnClickListener { finish() }
         findViewById<Button>(R.id.btn_knowledge_check).setOnClickListener {
             startActivity(Intent(this, QuizActivity::class.java).apply {
-                putExtra("lesson", lesson)
+                putExtra("lesson", chapter?.chapter ?: subject)
                 putExtra("subject", subject)
             })
+        }
+    }
+
+    private fun buildLessonContent(subject: String, chapter: LessonChapter?): String {
+        return if (chapter != null) {
+            """
+${chapter.chapter}
+====================
+
+${chapter.description}
+
+KEY CONCEPTS:
+${chapter.keyConcepts.joinToString("\n• ")}
+
+EXAMPLES:
+${chapter.examples.joinToString("\n• ")}
+
+Tap "Take Knowledge Check" to test your understanding of this chapter.
+            """.trimIndent()
+        } else {
+            """
+$subject Lesson
+====================
+
+Welcome to this interactive lesson on $subject.
+
+This lesson will guide you through key concepts with step-by-step explanations and interactive examples.
+
+Tap "Take Knowledge Check" when you're ready to test your understanding.
+            """.trimIndent()
         }
     }
 }

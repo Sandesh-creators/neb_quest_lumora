@@ -18,6 +18,10 @@ color mathematics
 color physics
 color surface_dark
 color surface_light
+color tab_selected_text_dark
+color tab_selected_text_light
+color tab_unselected_text_dark
+color tab_unselected_text_light
 color text_primary_dark
 color text_primary_light
 color text_secondary_dark

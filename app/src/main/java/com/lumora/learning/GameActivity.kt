@@ -2,6 +2,10 @@ package com.lumora.learning
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -9,17 +13,22 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import kotlin.random.Random
 
-class GameActivity : AppCompatActivity() {
+class GameActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
+
     private var score = 0
     private var questionsAnswered = 0
     private val maxQuestions = 5
+    private var tts: TextToSpeech? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_game)
+        setupTTS()
 
         val subject = intent.getStringExtra("subject") ?: "General"
         findViewById<TextView>(R.id.tv_game_title).text = "$subject Challenge"
+
+        speak("$subject challenge started")
 
         updateScoreDisplay()
         generateQuestion()
@@ -44,11 +53,27 @@ class GameActivity : AppCompatActivity() {
             findViewById<LinearLayout>(R.id.options_container).visibility = android.view.View.VISIBLE
             updateScoreDisplay()
             generateQuestion()
+            speak("Game restarted")
         }
 
         findViewById<Button>(R.id.btn_game_done).setOnClickListener {
+            tts?.stop()
             finish()
         }
+    }
+
+    private fun setupTTS() {
+        tts = TextToSpeech(this, this)
+    }
+
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) {
+            tts?.setLanguage(Locale.US)
+        }
+    }
+
+    private fun speak(text: String) {
+        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
     }
 
     private fun generateQuestion() {
@@ -67,14 +92,12 @@ class GameActivity : AppCompatActivity() {
             findViewById<Button>(R.id.btn_option_d)
         )
 
-        // Reset buttons
         buttons.forEach { b ->
             b.setBackgroundResource(R.drawable.btn_primary)
             b.setTextColor(android.graphics.Color.WHITE)
             b.isEnabled = true
         }
 
-        // Correct answer at random position
         val correctPos = Random.nextInt(0, 4)
         val wrongAnswers = listOf(correct - 2, correct + 1, correct - 1, correct + 2)
             .filter { it > 0 && it != correct }
@@ -93,6 +116,8 @@ class GameActivity : AppCompatActivity() {
                 wrongIdx++
             }
         }
+
+        speak("$a plus what equals $correct")
     }
 
     private fun checkAnswer(selectedIndex: Int, btn: Button) {
@@ -107,28 +132,27 @@ class GameActivity : AppCompatActivity() {
 
         if (btn.tag == "correct") {
             score += 10
-            btn.setBackgroundResource(android.R.drawable.btn_default)
-            btn.setTextColor(getColor(R.color.accent_success))
-            Toast.makeText(this, "Correct!", Toast.LENGTH_SHORT).show()
+            btn.setTextColor(resources.getColor(R.color.accent_success, theme))
+            speak("Correct!")
         } else {
-            btn.setTextColor(getColor(R.color.text_secondary_light))
-            // Show correct answer
-            buttons.first { it.tag == "correct" }.setTextColor(getColor(R.color.accent_success))
-            Toast.makeText(this, "Incorrect!", Toast.LENGTH_SHORT).show()
+            btn.setTextColor(resources.getColor(R.color.text_secondary_light, theme))
+            buttons.first { it.tag == "correct" }.setTextColor(resources.getColor(R.color.accent_success, theme))
+            speak("Incorrect!")
         }
 
         questionsAnswered++
         updateScoreDisplay()
 
         if (questionsAnswered >= maxQuestions) {
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                 findViewById<LinearLayout>(R.id.options_container).visibility = android.view.View.GONE
                 findViewById<LinearLayout>(R.id.result_container).visibility = android.view.View.VISIBLE
                 findViewById<TextView>(R.id.tv_game_result).text = "Game Complete!"
                 findViewById<TextView>(R.id.tv_final_score).text = "Final Score: $score / ${maxQuestions * 10}"
+                speak("Game complete. Your final score is $score out of ${maxQuestions * 10}")
             }, 800)
         } else {
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                 generateQuestion()
             }, 1200)
         }
@@ -136,5 +160,10 @@ class GameActivity : AppCompatActivity() {
 
     private fun updateScoreDisplay() {
         findViewById<TextView>(R.id.tv_score).text = "Score: $score"
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        tts?.shutdown()
     }
 }
