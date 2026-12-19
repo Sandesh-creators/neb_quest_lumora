@@ -1,0 +1,97 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.lumora.learning"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:5:5-67
+11-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:6:5-79
+12-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:6:22-76
+13    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+13-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:7:5-71
+13-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:7:22-68
+14
+15    <permission
+15-->[androidx.core:core:1.12.0] /home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+16        android:name="com.lumora.learning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+16-->[androidx.core:core:1.12.0] /home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+17        android:protectionLevel="signature" />
+17-->[androidx.core:core:1.12.0] /home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+18
+19    <uses-permission android:name="com.lumora.learning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+19-->[androidx.core:core:1.12.0] /home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+19-->[androidx.core:core:1.12.0] /home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+20
+21    <application
+21-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:9:5-29:19
+22        android:name="com.lumora.learning.LumoraApp"
+22-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:10:9-34
+23        android:allowBackup="true"
+23-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:11:9-35
+24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+24-->[androidx.core:core:1.12.0] /home/sandesh/.gradle/caches/transforms-4/d87aef153a820190df4b44ea401ebc57/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+25        android:debuggable="true"
+26        android:extractNativeLibs="false"
+27        android:icon="@mipmap/ic_launcher"
+27-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:12:9-43
+28        android:label="@string/app_name"
+28-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:13:9-41
+29        android:theme="@style/LumoraTheme"
+29-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:14:9-43
+30        android:usesCleartextTraffic="true" >
+30-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:15:9-44
+31        <activity
+31-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:17:9-27:20
+32            android:name="com.lumora.learning.MainActivity"
+32-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:18:13-41
+33            android:exported="true"
+33-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:20:13-36
+34            android:label="@string/app_name"
+34-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:19:13-45
+35            android:theme="@style/LumoraTheme"
+35-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:21:13-47
+36            android:windowSoftInputMode="adjustResize" >
+36-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:22:13-55
+37            <intent-filter>
+37-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:23:13-26:29
+38                <action android:name="android.intent.action.MAIN" />
+38-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:24:17-69
+38-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:24:25-66
+39
+40                <category android:name="android.intent.category.LAUNCHER" />
+40-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:25:17-77
+40-->/mnt/GameDrive/neb_quest/app/src/main/AndroidManifest.xml:25:27-74
+41            </intent-filter>
+42        </activity>
+43
+44        <provider
+44-->[androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+45            android:name="androidx.startup.InitializationProvider"
+45-->[androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
+46            android:authorities="com.lumora.learning.androidx-startup"
+46-->[androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
+47            android:exported="false" >
+47-->[androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+48            <meta-data
+48-->[androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+49                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+49-->[androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+50                android:value="androidx.startup" />
+50-->[androidx.emoji2:emoji2:1.2.0] /home/sandesh/.gradle/caches/transforms-4/badd546342eb1cb7c0df6ee64e54af0c/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+51            <meta-data
+51-->[androidx.lifecycle:lifecycle-process:2.4.1] /home/sandesh/.gradle/caches/transforms-4/d38e5abaec61b3092a6ae16c0315639b/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:31:13-33:52
+52                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+52-->[androidx.lifecycle:lifecycle-process:2.4.1] /home/sandesh/.gradle/caches/transforms-4/d38e5abaec61b3092a6ae16c0315639b/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:32:17-78
+53                android:value="androidx.startup" />
+53-->[androidx.lifecycle:lifecycle-process:2.4.1] /home/sandesh/.gradle/caches/transforms-4/d38e5abaec61b3092a6ae16c0315639b/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:33:17-49
+54        </provider>
+55    </application>
+56
+57</manifest>

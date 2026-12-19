@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LumoraTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">#FF3B82F6</item>
+        <item name="colorPrimaryDark">#FF2563EB</item>
+        <item name="colorAccent">#FF10B981</item>
+        <item name="android:windowBackground">#FFF5F5F0</item>
+        <item name="android:textColorPrimary">#FF1F2937</item>
+    </style>
+</resources>

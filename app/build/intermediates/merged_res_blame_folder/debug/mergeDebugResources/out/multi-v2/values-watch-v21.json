@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.lumora.learning.app-mergeDebugResources-19:/values-watch-v21/values-watch-v21.xml",
+            "map": [
+                {
+                    "source": "/home/sandesh/.gradle/caches/transforms-4/dd9073f5cdd05d79782c16e3b55669ad/transformed/appcompat-1.6.1/res/values-watch-v21/values-watch-v21.xml",
+                    "from": {
+                        "startLines": "2,6,10",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,271,499",
+                        "endLines": "5,9,13",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "266,494,724"
+                    }
+                }
+            ]
+        }
+    ]
+}
