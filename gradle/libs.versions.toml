@@ -1,0 +1,8 @@
+[versions]
+kotlin = "2.0.0"
+compose = "1.8.0"
+room = "2.6.0"
+hilt = "2.51"
+junit = "4.20"
+
+[libraries]
