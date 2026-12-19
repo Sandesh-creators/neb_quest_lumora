@@ -11,6 +11,17 @@ class QuestionLoader(private val context: Context) {
 
     private var allQuestions: List<QuestionItem> = emptyList()
 
+    // Maps display subject names to JSON subject values
+    private fun normalizeSubject(subject: String): String {
+        return when (subject.lowercase()) {
+            "physics" -> "physics"
+            "mathematics", "math", "maths" -> "math"
+            "chemistry" -> "chemistry"
+            "biology" -> "biology"
+            else -> subject.lowercase()
+        }
+    }
+
     fun loadQuestions(): List<QuestionItem> {
         if (allQuestions.isNotEmpty()) return allQuestions
 
@@ -72,26 +83,31 @@ class QuestionLoader(private val context: Context) {
     }
 
     fun getQuestionsForSubject(subject: String): List<QuestionItem> {
-        return allQuestions.filter { it.subject.equals(subject, ignoreCase = true) }
+        val normalized = normalizeSubject(subject)
+        return allQuestions.filter { normalizeSubject(it.subject) == normalized }
     }
 
     fun getShuffledQuestions(subject: String, count: Int): List<QuestionItem> {
         val subjectQuestions = getQuestionsForSubject(subject)
+        if (subjectQuestions.isEmpty()) {
+            return emptyList()
+        }
         val shuffled = subjectQuestions.toMutableList()
         shuffled.shuffle()
         return shuffled.take(count.coerceAtMost(shuffled.size))
     }
 
     fun getAvailableSubjects(): List<String> {
-        return allQuestions.map { it.subject }.distinct().sorted()
+        return listOf("Physics", "Mathematics", "Chemistry", "Biology")
     }
 
     companion object {
         fun mapToDisplaySubject(subject: String): String {
             return when (subject.lowercase()) {
                 "physics" -> "Physics"
-                "math", "maths" -> "Mathematics"
+                "math", "maths", "mathematics" -> "Mathematics"
                 "chemistry" -> "Chemistry"
+                "biology" -> "Biology"
                 else -> subject.capitalize()
             }
         }

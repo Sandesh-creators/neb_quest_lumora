@@ -37,6 +37,16 @@ class QuizActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         loader.loadQuestions()
         shuffledQuestions = loader.getShuffledQuestions(subject, 5)
 
+        // Handle case where subject has no questions (e.g., Biology)
+        if (shuffledQuestions.isEmpty()) {
+            findViewById<TextView>(R.id.tv_quiz_progress).text = "No questions available"
+            findViewById<TextView>(R.id.tv_question).text = "No quiz questions are available for $subject yet."
+            findViewById<LinearLayout>(R.id.options_container).visibility = View.GONE
+            findViewById<LinearLayout>(R.id.result_container).visibility = View.GONE
+            speak("No questions available for $subject yet")
+            return
+        }
+
         findViewById<Button>(R.id.btn_back).setOnClickListener {
             tts?.stop()
             finish()
