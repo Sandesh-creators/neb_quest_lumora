@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Learniq</string>
+    <string name="app_name">Lumora</string>
+    <string name="brand_subtitle">Inclusive schooling for every mind</string>
     <string name="nav_home">Home</string>
     <string name="nav_lessons">Lessons</string>
     <string name="nav_games">Games</string>

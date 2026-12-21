@@ -1,0 +1,9 @@
+# Copy this file to local.properties and fill in real values.
+# NEVER commit real keys or service-role keys to version control.
+
+# Android SDK location (required)
+sdk.dir=/home/sandesh/android-sdk
+
+# Supabase project credentials (Project Settings -> API)
+SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+SUPABASE_ANON_KEY=YOUR_ANON_PUBLIC_KEY_HERE

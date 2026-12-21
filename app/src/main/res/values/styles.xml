@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Learniq.Light" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.Lumora.Light" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@color/bg_light</item>
         <item name="colorPrimary">@color/accent_primary</item>
         <item name="colorPrimaryDark">@color/accent_primary</item>
         <item name="colorAccent">@color/accent_secondary</item>
     </style>
-    <style name="Theme.Learniq.Dark" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.Lumora.Dark" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/bg_light</item>
         <item name="colorPrimary">@color/accent_primary</item>
         <item name="colorPrimaryDark">@color/accent_primary</item>
         <item name="colorAccent">@color/accent_secondary</item>
+    </style>
+    <style name="Theme.Lumora.Teacher" parent="Theme.Lumora.Light">
+        <item name="colorPrimary">@color/teacher_primary</item>
+        <item name="colorPrimaryDark">@color/teacher_primary</item>
+        <item name="colorAccent">@color/teacher_accent</item>
+    </style>
+    <style name="Theme.Lumora.Supervisor" parent="Theme.Lumora.Light">
+        <item name="colorPrimary">@color/supervisor_primary</item>
+        <item name="colorPrimaryDark">@color/supervisor_primary</item>
+        <item name="colorAccent">@color/supervisor_accent</item>
     </style>
 </resources>

@@ -27,4 +27,8 @@
     <color name="tab_selected_text_dark">#FFFFFF</color>
     <color name="tab_unselected_text_light">#9CA3AF</color>
     <color name="tab_unselected_text_dark">#6B7280</color>
+    <color name="teacher_primary">#2DD4BF</color>
+    <color name="teacher_accent">#34D399</color>
+    <color name="supervisor_primary">#94A3B8</color>
+    <color name="supervisor_accent">#FBBF24</color>
 </resources>

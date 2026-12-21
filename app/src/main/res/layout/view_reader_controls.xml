@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@color/card_bg_light">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Accessibility &amp; Read Aloud"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_read_aloud"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="▶ Read Aloud"
+            android:textSize="12sp"
+            android:textColor="@android:color/white"
+            android:background="@drawable/btn_primary" />
+
+        <Button
+            android:id="@+id/btn_stop_aloud"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="6dp"
+            android:text="■ Stop"
+            android:textSize="12sp"
+            android:textColor="?attr/colorPrimary"
+            android:background="@drawable/btn_outline" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/tv_font_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Text size" android:textColor="@color/text_secondary_light" android:textSize="11sp" android:layout_marginTop="6dp" />
+    <SeekBar android:id="@+id/seek_font" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="10" />
+
+    <TextView android:id="@+id/tv_line_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Line spacing" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
+    <SeekBar android:id="@+id/seek_line" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="10" />
+
+    <TextView android:id="@+id/tv_letter_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Letter spacing" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
+    <SeekBar android:id="@+id/seek_letter" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="10" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp">
+
+        <Button android:id="@+id/btn_reader_theme" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:textSize="11sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Theme" />
+        <Button android:id="@+id/btn_reader_contrast" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginHorizontal="4dp" android:textSize="11sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Contrast" />
+        <Button android:id="@+id/btn_reader_motion" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginStart="4dp" android:textSize="11sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Motion" />
+    </LinearLayout>
+</LinearLayout>
