@@ -2,100 +2,145 @@ package com.lumora.learning
 
 import android.content.Intent
 import android.os.Bundle
-import android.speech.tts.TextToSpeech
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.SeekBar
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
-import java.util.Locale
+import com.lumora.learning.common.BaseActivity
+import com.lumora.learning.common.LumoraApp
+import com.lumora.learning.data.cache.LocalCache
+import com.lumora.learning.data.cache.OfflineStore
+import com.lumora.learning.data.supabase.SupabaseRepository
 
-class SettingsActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
+class SettingsActivity : BaseActivity() {
 
-    private var tts: TextToSpeech? = null
+    private lateinit var tts: SpeechHelper
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        PreferencesManager.init(this)
         setContentView(R.layout.activity_settings)
-        setupTTS()
+        tts = SpeechHelper(this)
+        applyAccessibility()
         loadPreferences()
         setupClicks()
-    }
-
-    private fun setupTTS() {
-        tts = TextToSpeech(this, this)
-    }
-
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            tts?.setLanguage(Locale.US)
-        }
-    }
-
-    private fun speak(text: String) {
-        if (PreferencesManager.isTtsEnabled()) {
-            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null)
-        }
     }
 
     private fun loadPreferences() {
         findViewById<CheckBox>(R.id.cb_tts).isChecked = PreferencesManager.isTtsEnabled()
         findViewById<CheckBox>(R.id.cb_contrast).isChecked = PreferencesManager.isHighContrast()
         findViewById<CheckBox>(R.id.cb_motion).isChecked = PreferencesManager.isReducedMotion()
+        findViewById<Button>(R.id.btn_theme_toggle).text = if (PreferencesManager.isDarkMode()) "Switch to Light" else "Switch to Dark"
+        findViewById<TextView>(R.id.tv_theme_subtitle).text = if (PreferencesManager.isDarkMode()) "Dark mode active" else "Light mode active"
 
-        val btnTheme = findViewById<Button>(R.id.btn_theme_toggle)
-        btnTheme.text = if (PreferencesManager.isDarkMode()) "Light" else "Dark"
+        val seekFont = findViewById<SeekBar>(R.id.seek_font_settings)
+        val seekLine = findViewById<SeekBar>(R.id.seek_line_settings)
+        val seekLetter = findViewById<SeekBar>(R.id.seek_letter_settings)
+        val tvFont = findViewById<TextView>(R.id.tv_font_value)
+        val tvLine = findViewById<TextView>(R.id.tv_line_value)
+        val tvLetter = findViewById<TextView>(R.id.tv_letter_value)
+
+        seekFont.progress = ((PreferencesManager.getFontScale() - 0.85f) / 0.075f).toInt().coerceIn(0, 10)
+        seekLine.progress = ((PreferencesManager.getLineSpacing() - 0.8f) / 0.1f).toInt().coerceIn(0, 10)
+        seekLetter.progress = (PreferencesManager.getLetterSpacing() / 0.015f).toInt().coerceIn(0, 10)
+
+        tvFont.text = "Font size: ${"%.2f".format(PreferencesManager.getFontScale())}x"
+        tvLine.text = "Line spacing: ${"%.1f".format(PreferencesManager.getLineSpacing())}x"
+        tvLetter.text = "Letter spacing: ${"%.2f".format(PreferencesManager.getLetterSpacing())}em"
+
+        val applyPrefs = {
+            reapplyAccessibility()
+        }
+        seekFont.setOnSeekBarChangeListener(simpleSeek { progress ->
+            PreferencesManager.setFontScale(0.85f + progress * 0.075f)
+            tvFont.text = "Font size: ${"%.2f".format(PreferencesManager.getFontScale())}x"
+            applyPrefs()
+        })
+        seekLine.setOnSeekBarChangeListener(simpleSeek { progress ->
+            PreferencesManager.setLineSpacing(0.8f + progress * 0.1f)
+            tvLine.text = "Line spacing: ${"%.1f".format(PreferencesManager.getLineSpacing())}x"
+            applyPrefs()
+        })
+        seekLetter.setOnSeekBarChangeListener(simpleSeek { progress ->
+            PreferencesManager.setLetterSpacing(progress * 0.015f)
+            tvLetter.text = "Letter spacing: ${"%.2f".format(PreferencesManager.getLetterSpacing())}em"
+            applyPrefs()
+        })
+
+        val online = OfflineStore.isOnline(this) && SupabaseRepository.isConfigured()
+        val pending = (LocalCache.readArray(this, "pending_attempts")?.length() ?: 0) +
+                (LocalCache.readArray(this, "pending_progress")?.length() ?: 0)
+        val cachedSubjects = LocalCache.getSubjects(this)?.length() ?: 0
+        findViewById<TextView>(R.id.tv_cache_status).text =
+            "Offline cache: $cachedSubjects subject(s) cached · $pending queued sync item(s) · ${if (online) "Online" else "Offline mode"}"
+    }
+
+    private fun simpleSeek(onChange: (Int) -> Unit) = object : SeekBar.OnSeekBarChangeListener {
+        override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+            if (fromUser) onChange(progress)
+        }
+        override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+        override fun onStopTrackingTouch(seekBar: SeekBar?) {}
     }
 
     private fun setupClicks() {
-        // TTS toggle - persisted
+        findViewById<View>(R.id.btn_back).setOnClickListener { finish() }
+
         findViewById<CheckBox>(R.id.cb_tts).setOnCheckedChangeListener { _, checked ->
             PreferencesManager.setTtsEnabled(checked)
-            if (checked) {
-                speak("Text to speech enabled")
-            }
-            Toast.makeText(this, "Text-to-Speech ${if (checked) "enabled" else "disabled"}", Toast.LENGTH_SHORT).show()
+            if (checked) tts.speak("Text to speech enabled")
+            LumoraApp.showToast(this, "Text-to-Speech ${if (checked) "enabled" else "disabled"}")
         }
         findViewById<CheckBox>(R.id.cb_contrast).setOnCheckedChangeListener { _, checked ->
             PreferencesManager.setHighContrast(checked)
-            Toast.makeText(this, "High Contrast ${if (checked) "enabled" else "disabled"}", Toast.LENGTH_SHORT).show()
+            LumoraApp.showToast(this, "High Contrast ${if (checked) "enabled" else "disabled"}")
+            recreate()
         }
         findViewById<CheckBox>(R.id.cb_motion).setOnCheckedChangeListener { _, checked ->
             PreferencesManager.setReducedMotion(checked)
-            Toast.makeText(this, "Reduced Motion ${if (checked) "enabled" else "disabled"}", Toast.LENGTH_SHORT).show()
-        }
-
-        // Theme toggle - persisted
-        findViewById<Button>(R.id.btn_theme_toggle).setOnClickListener {
-            val currentMode = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
-            val newMode = if (currentMode == android.content.res.Configuration.UI_MODE_NIGHT_YES) {
-                AppCompatDelegate.MODE_NIGHT_NO
-            } else {
-                AppCompatDelegate.MODE_NIGHT_YES
-            }
-            PreferencesManager.setDarkMode(newMode == AppCompatDelegate.MODE_NIGHT_YES)
-            AppCompatDelegate.setDefaultNightMode(newMode)
+            LumoraApp.showToast(this, "Reduced Motion ${if (checked) "enabled" else "disabled"}")
             recreate()
         }
 
-        // Actions
+        findViewById<Button>(R.id.btn_theme_toggle).setOnClickListener {
+            val dark = !PreferencesManager.isDarkMode()
+            PreferencesManager.setDarkMode(dark)
+            AppCompatDelegate.setDefaultNightMode(if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO)
+            recreate()
+        }
+
         findViewById<Button>(R.id.btn_reset).setOnClickListener {
-            findViewById<CheckBox>(R.id.cb_tts).isChecked = false
-            findViewById<CheckBox>(R.id.cb_contrast).isChecked = false
-            findViewById<CheckBox>(R.id.cb_motion).isChecked = false
             PreferencesManager.setTtsEnabled(false)
             PreferencesManager.setHighContrast(false)
             PreferencesManager.setReducedMotion(false)
-            Toast.makeText(this, "Preferences reset", Toast.LENGTH_SHORT).show()
+            PreferencesManager.setFontScale(1.0f)
+            PreferencesManager.setLineSpacing(1.0f)
+            PreferencesManager.setLetterSpacing(0f)
+            LumoraApp.showToast(this, "Preferences reset")
+            recreate()
         }
-        findViewById<Button>(R.id.btn_done).setOnClickListener {
-            finish()
-        }
+        findViewById<Button>(R.id.btn_signout).setOnClickListener { confirmSignOut() }
+        findViewById<Button>(R.id.btn_done).setOnClickListener { finish() }
+    }
+
+    private fun confirmSignOut() {
+        AlertDialog.Builder(this)
+            .setTitle("Sign out")
+            .setMessage("Sign out of Lumora?")
+            .setPositiveButton("Sign out") { _, _ ->
+                SupabaseRepository.signOut()
+                val i = Intent(this, Class.forName("com.lumora.learning.auth.AuthActivity")).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                }
+                startActivity(i); finish()
+            }
+            .setNegativeButton("Cancel", null).show()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        tts?.shutdown()
+        tts.shutdown()
     }
 }

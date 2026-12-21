@@ -7,6 +7,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@+id/nav_student"
         android:fillViewport="true"
         android:scrollbars="none">
 
@@ -14,201 +15,81 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="16dp">
 
-            <!-- Header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="My Progress"
+                android:text="Progress &amp; Settings"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="24dp" />
-
-            <!-- Streak Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="20dp"
-                android:background="@color/card_bg_light"
-                android:layout_marginBottom="24dp"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🔥"
-                    android:textSize="40sp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="16dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="5 Day Streak"
-                        android:textColor="?attr/colorPrimary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Keep it going!"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="14sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Stats -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="24dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:padding="20dp"
-                    android:background="@color/card_bg_light"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="3"
-                        android:textColor="@color/accent_secondary"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lessons Done"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:padding="20dp"
-                    android:background="@color/card_bg_light"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1,250"
-                        android:textColor="@color/accent_secondary"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Points"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="14sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Achievements -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Achievements"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="18sp"
+                android:textSize="24sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="12dp" />
 
+            <!-- Overall stats -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:background="@color/card_bg_light"
-                    android:layout_marginEnd="8dp"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="🏆"
-                        android:textSize="32sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="First Steps"
-                        android:textColor="?attr/colorPrimary"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:layout_marginTop="8dp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Complete 1 lesson"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="12sp" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="12dp" android:background="@color/card_bg_light" android:gravity="center" android:layout_marginEnd="4dp">
+                    <TextView android:id="@+id/tv_overall_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/colorPrimary" android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Streak" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
                 </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:background="@color/card_bg_light"
-                    android:layout_marginStart="8dp"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="📚"
-                        android:textSize="32sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Quiz Master"
-                        android:textColor="?attr/colorPrimary"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:layout_marginTop="8dp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Score 100% on quiz"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="12sp" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="12dp" android:background="@color/card_bg_light" android:gravity="center" android:layout_marginHorizontal="4dp">
+                    <TextView android:id="@+id/tv_overall_points" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/accent_secondary" android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Points" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="12dp" android:background="@color/card_bg_light" android:gravity="center" android:layout_marginStart="4dp">
+                    <TextView android:id="@+id/tv_overall_lessons" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/accent_success" android:textSize="22sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lessons" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <View
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subject Mastery" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+            <LinearLayout android:id="@+id/container_mastery" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="14dp" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quiz Attempt History" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+            <LinearLayout android:id="@+id/container_attempts" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="14dp" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Achievements" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+            <LinearLayout android:id="@+id/container_achievements" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="14dp" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Accessibility &amp; Theme" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/card_bg_light" android:padding="12dp" android:layout_marginBottom="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Text-to-Speech (optional)" android:textColor="?attr/colorPrimary" android:textSize="15sp" android:textStyle="bold" />
+                    <CheckBox android:id="@+id/cb_tts_quick" android:layout_width="wrap_content" android:layout_height="48dp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                    <Button android:id="@+id/btn_theme_quick" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:textSize="12sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Theme" />
+                    <Button android:id="@+id/btn_contrast_quick" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginHorizontal="4dp" android:textSize="12sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Contrast" />
+                    <Button android:id="@+id/btn_motion_quick" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginStart="4dp" android:textSize="12sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Motion" />
+                </LinearLayout>
+                <Button android:id="@+id/btn_open_settings" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="Open Full Settings (text size, spacing, cache)" android:textSize="13sp" android:textColor="@android:color/white" android:background="@drawable/btn_primary" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/tv_offline_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_secondary_light" android:textSize="12sp" android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btn_signout"
                 android:layout_width="match_parent"
-                android:layout_height="32dp" />
+                android:layout_height="52dp"
+                android:text="Sign Out"
+                android:textColor="@color/accent_warning"
+                android:background="@drawable/btn_outline"
+                android:textStyle="bold" />
+
+            <View android:layout_width="match_parent" android:layout_height="24dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/nav_student"
+        layout="@layout/nav_student"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" />
 </RelativeLayout>

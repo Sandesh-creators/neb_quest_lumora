@@ -5,6 +5,7 @@
     android:background="?attr/android:windowBackground">
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_lesson"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
@@ -14,14 +15,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="16dp">
 
-            <!-- Header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="24dp">
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
 
                 <Button
                     android:id="@+id/btn_back"
@@ -36,7 +37,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="12dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -45,7 +46,7 @@
                         android:layout_height="wrap_content"
                         android:text="Lesson"
                         android:textColor="?attr/colorPrimary"
-                        android:textSize="24sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -54,22 +55,74 @@
                         android:layout_height="wrap_content"
                         android:text="Interactive learning"
                         android:textColor="@color/text_secondary_light"
-                        android:textSize="14sp"
-                        android:layout_marginTop="4dp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
+
+                <Button
+                    android:id="@+id/btn_lesson_settings"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:text="⚙"
+                    android:textColor="?attr/colorPrimary"
+                    android:background="@drawable/btn_outline"
+                    android:textSize="18sp" />
             </LinearLayout>
 
-            <!-- Content -->
+            <TextView
+                android:id="@+id/tv_gate_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:background="@color/card_bg_light"
+                android:textColor="@color/accent_warning"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <include
+                android:id="@+id/lesson_reader_controls"
+                layout="@layout/view_reader_controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp" />
+
             <TextView
                 android:id="@+id/tv_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_secondary_light"
                 android:textSize="16sp"
-                android:layout_marginBottom="24dp"
-                android:lineSpacingExtra="4sp" />
+                android:lineSpacingExtra="4sp"
+                android:padding="16dp"
+                android:background="@color/card_bg_light"
+                android:layout_marginBottom="16dp" />
 
-            <!-- Quiz Button -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Study Materials"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/container_materials"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btn_mark_read"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="10dp"
+                android:text="Mark Lesson Read"
+                android:textColor="?attr/colorPrimary"
+                android:background="@drawable/btn_outline"
+                android:textStyle="bold" />
+
             <Button
                 android:id="@+id/btn_knowledge_check"
                 android:layout_width="match_parent"
@@ -82,7 +135,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="32dp" />
+                android:layout_height="28dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

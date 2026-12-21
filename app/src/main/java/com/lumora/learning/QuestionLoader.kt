@@ -4,14 +4,11 @@ import android.content.Context
 import android.util.Log
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.InputStream
-import kotlin.random.Random
 
 class QuestionLoader(private val context: Context) {
 
     private var allQuestions: List<QuestionItem> = emptyList()
 
-    // Maps display subject names to JSON subject values
     private fun normalizeSubject(subject: String): String {
         return when (subject.lowercase()) {
             "physics" -> "physics"
@@ -24,82 +21,32 @@ class QuestionLoader(private val context: Context) {
 
     fun loadQuestions(): List<QuestionItem> {
         if (allQuestions.isNotEmpty()) return allQuestions
-
-        val questions = mutableListOf<QuestionItem>()
-        try {
+        val questions = try {
             val jsonString = context.assets.open("questions.json").bufferedReader().use { it.readText() }
-            val array = JSONArray(jsonString)
-
-            for (i in 0 until array.length()) {
-                val obj = array.getJSONObject(i)
-
-                val id = obj.optString("id", "")
-                val subject = obj.optString("subject", "")
-                val badge = obj.optString("badge", "")
-                val mode = obj.optString("mode", "")
-                val prompt = obj.optString("prompt", "")
-                val visualType = obj.optString("visualType", null)
-                val formula = obj.optString("formula", null)
-                val hint = obj.optString("hint", null)
-
-                // Parse steps
-                val steps = mutableListOf<QuestionStep>()
-                val stepsArray = obj.optJSONArray("steps")
-                if (stepsArray != null) {
-                    for (j in 0 until stepsArray.length()) {
-                        val stepObj = stepsArray.getJSONObject(j)
-                        steps.add(QuestionStep(
-                            stepObj.optString("title", ""),
-                            stepObj.optString("detail", "")
-                        ))
-                    }
-                }
-
-                // Parse options
-                val options = mutableListOf<QuestionOption>()
-                val optionsArray = obj.optJSONArray("options")
-                if (optionsArray != null) {
-                    for (j in 0 until optionsArray.length()) {
-                        val optObj = optionsArray.getJSONObject(j)
-                        options.add(QuestionOption(
-                            optObj.optString("label", ""),
-                            optObj.optBoolean("correct", false),
-                            optObj.optString("rationale", "")
-                        ))
-                    }
-                }
-
-                questions.add(QuestionItem(
-                    id, subject, badge, mode, prompt,
-                    visualType, formula, steps, hint, options
-                ))
-            }
+            parseQuestions(jsonString)
         } catch (e: Exception) {
             Log.e("QuestionLoader", "Error loading questions", e)
+            emptyList()
         }
-
         allQuestions = questions
         return questions
     }
 
     fun getQuestionsForSubject(subject: String): List<QuestionItem> {
+        val source = if (allQuestions.isNotEmpty()) allQuestions else loadQuestions()
         val normalized = normalizeSubject(subject)
-        return allQuestions.filter { normalizeSubject(it.subject) == normalized }
+        return source.filter { normalizeSubject(it.subject) == normalized }
     }
 
     fun getShuffledQuestions(subject: String, count: Int): List<QuestionItem> {
         val subjectQuestions = getQuestionsForSubject(subject)
-        if (subjectQuestions.isEmpty()) {
-            return emptyList()
-        }
+        if (subjectQuestions.isEmpty()) return emptyList()
         val shuffled = subjectQuestions.toMutableList()
         shuffled.shuffle()
         return shuffled.take(count.coerceAtMost(shuffled.size))
     }
 
-    fun getAvailableSubjects(): List<String> {
-        return listOf("Physics", "Mathematics", "Chemistry", "Biology")
-    }
+    fun getAvailableSubjects(): List<String> = listOf("Physics", "Mathematics", "Chemistry", "Biology")
 
     companion object {
         fun mapToDisplaySubject(subject: String): String {
@@ -108,8 +55,49 @@ class QuestionLoader(private val context: Context) {
                 "math", "maths", "mathematics" -> "Mathematics"
                 "chemistry" -> "Chemistry"
                 "biology" -> "Biology"
-                else -> subject.capitalize()
+                else -> subject.replaceFirstChar { it.uppercase() }
             }
+        }
+
+        fun parseQuestions(jsonString: String): List<QuestionItem> {
+            val questions = mutableListOf<QuestionItem>()
+            try {
+                val array = JSONArray(jsonString)
+                for (i in 0 until array.length()) {
+                    val obj = array.getJSONObject(i)
+                    val steps = mutableListOf<QuestionStep>()
+                    obj.optJSONArray("steps")?.let { stepsArr ->
+                        for (j in 0 until stepsArr.length()) {
+                            val s = stepsArr.getJSONObject(j)
+                            steps.add(QuestionStep(s.optString("title", ""), s.optString("detail", "")))
+                        }
+                    }
+                    val options = mutableListOf<QuestionOption>()
+                    obj.optJSONArray("options")?.let { optArr ->
+                        for (j in 0 until optArr.length()) {
+                            val o = optArr.getJSONObject(j)
+                            options.add(QuestionOption(o.optString("label", ""), o.optBoolean("correct", false), o.optString("rationale", "")))
+                        }
+                    }
+                    if (options.isNotEmpty()) {
+                        questions.add(QuestionItem(
+                            id = obj.optString("id", ""),
+                            subject = obj.optString("subject", ""),
+                            badge = obj.optString("badge", ""),
+                            mode = obj.optString("mode", ""),
+                            prompt = obj.optString("prompt", ""),
+                            visualType = obj.optString("visualType", "").ifBlank { null },
+                            formula = obj.optString("formula", "").ifBlank { null },
+                            steps = steps,
+                            hint = obj.optString("hint", "").ifBlank { null },
+                            options = options
+                        ))
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("QuestionLoader", "Error parsing questions", e)
+            }
+            return questions
         }
     }
 }

@@ -2,157 +2,146 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/android:windowBackground"
-    android:gravity="center">
+    android:background="?attr/android:windowBackground">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="24dp"
-        android:orientation="vertical"
-        android:gravity="center">
-
-        <TextView
-            android:id="@+id/tv_game_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Equation Builder"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="32sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
-
-        <TextView
-            android:id="@+id/tv_score"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Score: 0"
-            android:textColor="@color/accent_secondary"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="32dp" />
-
-        <TextView
-            android:id="@+id/tv_question"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="3 + ? = 10"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="36sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="32dp" />
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
-            android:id="@+id/options_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:layout_marginBottom="32dp">
-
-            <Button
-                android:id="@+id/btn_option_a"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_margin="8dp"
-                android:text="5"
-                android:textColor="@android:color/white"
-                android:background="@drawable/btn_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_option_b"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_margin="8dp"
-                android:text="6"
-                android:textColor="@android:color/white"
-                android:background="@drawable/btn_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_option_c"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_margin="8dp"
-                android:text="7"
-                android:textColor="@android:color/white"
-                android:background="@drawable/btn_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_option_d"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_margin="8dp"
-                android:text="8"
-                android:textColor="@android:color/white"
-                android:background="@drawable/btn_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/result_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:gravity="center"
-            android:padding="24dp"
-            android:background="@color/card_bg_light"
-            android:visibility="gone">
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <Button
+                    android:id="@+id/btn_back"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:text="←"
+                    android:textColor="?attr/colorPrimary"
+                    android:background="@drawable/btn_outline"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tv_game_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:text="Subject Challenge"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
+                android:id="@+id/tv_score"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🎉"
-                android:textSize="64sp" />
-
-            <TextView
-                android:id="@+id/tv_game_result"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Game Complete!"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp" />
-
-            <TextView
-                android:id="@+id/tv_final_score"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Final Score: 0"
-                android:textColor="@color/text_secondary_light"
+                android:text="Score: 0"
+                android:textColor="@color/accent_secondary"
                 android:textSize="18sp"
-                android:layout_marginTop="8dp" />
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
 
-            <Button
-                android:id="@+id/btn_play_again"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Play Again"
-                android:textColor="@android:color/white"
-                android:background="@drawable/btn_primary"
-                android:textSize="16sp"
-                android:layout_marginTop="20dp"
-                android:paddingHorizontal="32dp"
-                android:paddingVertical="12dp" />
+                android:orientation="vertical"
+                android:padding="18dp"
+                android:background="@color/card_bg_light"
+                android:layout_marginBottom="16dp">
 
-            <Button
-                android:id="@+id/btn_game_done"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tv_question"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Loading question…"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/options_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="16dp">
+
+                    <Button android:id="@+id/btn_option_a" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginBottom="8dp" android:text="A" android:textColor="@color/text_primary_light" android:background="@drawable/btn_outline" android:textSize="14sp" android:textAllCaps="false" android:padding="10dp" />
+                    <Button android:id="@+id/btn_option_b" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginBottom="8dp" android:text="B" android:textColor="@color/text_primary_light" android:background="@drawable/btn_outline" android:textSize="14sp" android:textAllCaps="false" android:padding="10dp" />
+                    <Button android:id="@+id/btn_option_c" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginBottom="8dp" android:text="C" android:textColor="@color/text_primary_light" android:background="@drawable/btn_outline" android:textSize="14sp" android:textAllCaps="false" android:padding="10dp" />
+                    <Button android:id="@+id/btn_option_d" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="D" android:textColor="@color/text_primary_light" android:background="@drawable/btn_outline" android:textSize="14sp" android:textAllCaps="false" android:padding="10dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/result_container"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Done"
-                android:textColor="?attr/colorPrimary"
-                android:background="@drawable/btn_outline"
-                android:textSize="16sp"
-                android:layout_marginTop="12dp"
-                android:paddingHorizontal="32dp"
-                android:paddingVertical="12dp" />
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="24dp"
+                android:background="@color/card_bg_light"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎉"
+                    android:textSize="56sp" />
+
+                <TextView
+                    android:id="@+id/tv_game_result"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Game Complete!"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="10dp" />
+
+                <TextView
+                    android:id="@+id/tv_final_score"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Final Score: 0"
+                    android:textColor="@color/text_secondary_light"
+                    android:textSize="17sp"
+                    android:layout_marginTop="6dp" />
+
+                <Button
+                    android:id="@+id/btn_play_again"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Play Again"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/btn_primary"
+                    android:layout_marginTop="16dp" />
+
+                <Button
+                    android:id="@+id/btn_game_done"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Done"
+                    android:textColor="?attr/colorPrimary"
+                    android:background="@drawable/btn_outline"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="28dp" />
         </LinearLayout>
-    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </RelativeLayout>
