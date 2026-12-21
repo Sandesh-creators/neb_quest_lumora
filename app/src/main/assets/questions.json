@@ -4552,5 +4552,415 @@
         "rationale": "Incorrect. No acid-base neutralization is occurring."
       }
     ]
+  },
+  {
+    "id": "item-100",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "Which organelle is known as the powerhouse of the cell?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "Mitochondria carry out cellular respiration, producing ATP that powers cell activities."
+      },
+      {
+        "title": "Recall",
+        "detail": "Mitochondrion is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Mitochondrion",
+        "correct": true,
+        "rationale": "Correct. Mitochondria carry out cellular respiration, producing ATP that powers cell activities."
+      },
+      {
+        "label": "Nucleus",
+        "correct": false,
+        "rationale": "Incorrect. Mitochondria carry out cellular respiration, producing ATP that powers cell activities."
+      },
+      {
+        "label": "Ribosome",
+        "correct": false,
+        "rationale": "Incorrect. Mitochondria carry out cellular respiration, producing ATP that powers cell activities."
+      },
+      {
+        "label": "Golgi apparatus",
+        "correct": false,
+        "rationale": "Incorrect. Mitochondria carry out cellular respiration, producing ATP that powers cell activities."
+      }
+    ]
+  },
+  {
+    "id": "item-101",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "What is the main function of the cell membrane?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "The phospholipid bilayer is selectively permeable, regulating transport in and out of the cell."
+      },
+      {
+        "title": "Recall",
+        "detail": "Selective permeability controlling what enters and exits the cell is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Selective permeability controlling what enters and exits the cell",
+        "correct": true,
+        "rationale": "Correct. The phospholipid bilayer is selectively permeable, regulating transport in and out of the cell."
+      },
+      {
+        "label": "Producing proteins for the cell",
+        "correct": false,
+        "rationale": "Incorrect. The phospholipid bilayer is selectively permeable, regulating transport in and out of the cell."
+      },
+      {
+        "label": "Storing genetic material",
+        "correct": false,
+        "rationale": "Incorrect. The phospholipid bilayer is selectively permeable, regulating transport in and out of the cell."
+      },
+      {
+        "label": "Generating ATP through respiration",
+        "correct": false,
+        "rationale": "Incorrect. The phospholipid bilayer is selectively permeable, regulating transport in and out of the cell."
+      }
+    ]
+  },
+  {
+    "id": "item-102",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "Which part of the cell contains genetic material (DNA) in eukaryotic cells?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "The nucleus houses DNA and directs cell activities such as growth and division."
+      },
+      {
+        "title": "Recall",
+        "detail": "Nucleus is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Nucleus",
+        "correct": true,
+        "rationale": "Correct. The nucleus houses DNA and directs cell activities such as growth and division."
+      },
+      {
+        "label": "Mitochondrion",
+        "correct": false,
+        "rationale": "Incorrect. The nucleus houses DNA and directs cell activities such as growth and division."
+      },
+      {
+        "label": "Ribosome",
+        "correct": false,
+        "rationale": "Incorrect. The nucleus houses DNA and directs cell activities such as growth and division."
+      },
+      {
+        "label": "Lysosome",
+        "correct": false,
+        "rationale": "Incorrect. The nucleus houses DNA and directs cell activities such as growth and division."
+      }
+    ]
+  },
+  {
+    "id": "item-103",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "Which cell structure is present in plant cells but absent in animal cells?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "Plant cells have a rigid cellulose cell wall for support and protection; animal cells do not."
+      },
+      {
+        "title": "Recall",
+        "detail": "Cell wall is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Cell wall",
+        "correct": true,
+        "rationale": "Correct. Plant cells have a rigid cellulose cell wall for support and protection; animal cells do not."
+      },
+      {
+        "label": "Cell membrane",
+        "correct": false,
+        "rationale": "Incorrect. Plant cells have a rigid cellulose cell wall for support and protection; animal cells do not."
+      },
+      {
+        "label": "Mitochondrion",
+        "correct": false,
+        "rationale": "Incorrect. Plant cells have a rigid cellulose cell wall for support and protection; animal cells do not."
+      },
+      {
+        "label": "Ribosome",
+        "correct": false,
+        "rationale": "Incorrect. Plant cells have a rigid cellulose cell wall for support and protection; animal cells do not."
+      }
+    ]
+  },
+  {
+    "id": "item-104",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "What is the process by which cells divide to produce two identical daughter cells?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "Mitosis produces two genetically identical diploid cells for growth and repair."
+      },
+      {
+        "title": "Recall",
+        "detail": "Mitosis is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Mitosis",
+        "correct": true,
+        "rationale": "Correct. Mitosis produces two genetically identical diploid cells for growth and repair."
+      },
+      {
+        "label": "Meiosis",
+        "correct": false,
+        "rationale": "Incorrect. Mitosis produces two genetically identical diploid cells for growth and repair."
+      },
+      {
+        "label": "Osmosis",
+        "correct": false,
+        "rationale": "Incorrect. Mitosis produces two genetically identical diploid cells for growth and repair."
+      },
+      {
+        "label": "Diffusion",
+        "correct": false,
+        "rationale": "Incorrect. Mitosis produces two genetically identical diploid cells for growth and repair."
+      }
+    ]
+  },
+  {
+    "id": "item-105",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "Ribosomes are responsible for which cellular process?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "Ribosomes translate mRNA into proteins by assembling amino acids."
+      },
+      {
+        "title": "Recall",
+        "detail": "Protein synthesis is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Protein synthesis",
+        "correct": true,
+        "rationale": "Correct. Ribosomes translate mRNA into proteins by assembling amino acids."
+      },
+      {
+        "label": "Lipid storage",
+        "correct": false,
+        "rationale": "Incorrect. Ribosomes translate mRNA into proteins by assembling amino acids."
+      },
+      {
+        "label": "Photosynthesis",
+        "correct": false,
+        "rationale": "Incorrect. Ribosomes translate mRNA into proteins by assembling amino acids."
+      },
+      {
+        "label": "Waste digestion",
+        "correct": false,
+        "rationale": "Incorrect. Ribosomes translate mRNA into proteins by assembling amino acids."
+      }
+    ]
+  },
+  {
+    "id": "item-106",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "What is the movement of water across a selectively permeable membrane called?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "Osmosis is the diffusion of water from low to high solute concentration across a membrane."
+      },
+      {
+        "title": "Recall",
+        "detail": "Osmosis is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Osmosis",
+        "correct": true,
+        "rationale": "Correct. Osmosis is the diffusion of water from low to high solute concentration across a membrane."
+      },
+      {
+        "label": "Active transport",
+        "correct": false,
+        "rationale": "Incorrect. Osmosis is the diffusion of water from low to high solute concentration across a membrane."
+      },
+      {
+        "label": "Phagocytosis",
+        "correct": false,
+        "rationale": "Incorrect. Osmosis is the diffusion of water from low to high solute concentration across a membrane."
+      },
+      {
+        "label": "Endocytosis",
+        "correct": false,
+        "rationale": "Incorrect. Osmosis is the diffusion of water from low to high solute concentration across a membrane."
+      }
+    ]
+  },
+  {
+    "id": "item-107",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "Which organelle packages and modifies proteins for secretion?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "The Golgi apparatus modifies, sorts, and packages proteins and lipids for transport."
+      },
+      {
+        "title": "Recall",
+        "detail": "Golgi apparatus is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Golgi apparatus",
+        "correct": true,
+        "rationale": "Correct. The Golgi apparatus modifies, sorts, and packages proteins and lipids for transport."
+      },
+      {
+        "label": "Nucleolus",
+        "correct": false,
+        "rationale": "Incorrect. The Golgi apparatus modifies, sorts, and packages proteins and lipids for transport."
+      },
+      {
+        "label": "Centriole",
+        "correct": false,
+        "rationale": "Incorrect. The Golgi apparatus modifies, sorts, and packages proteins and lipids for transport."
+      },
+      {
+        "label": "Peroxisome",
+        "correct": false,
+        "rationale": "Incorrect. The Golgi apparatus modifies, sorts, and packages proteins and lipids for transport."
+      }
+    ]
+  },
+  {
+    "id": "item-108",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "Which statement is part of the cell theory?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "Cell theory states all living things are made of cells, the cell is the basic unit of life, and cells come from pre-existing cells."
+      },
+      {
+        "title": "Recall",
+        "detail": "All living organisms are composed of one or more cells is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "All living organisms are composed of one or more cells",
+        "correct": true,
+        "rationale": "Correct. Cell theory states all living things are made of cells, the cell is the basic unit of life, and cells come from pre-existing cells."
+      },
+      {
+        "label": "Cells arise spontaneously from non-living matter",
+        "correct": false,
+        "rationale": "Incorrect. Cell theory states all living things are made of cells, the cell is the basic unit of life, and cells come from pre-existing cells."
+      },
+      {
+        "label": "Only animals are made of cells",
+        "correct": false,
+        "rationale": "Incorrect. Cell theory states all living things are made of cells, the cell is the basic unit of life, and cells come from pre-existing cells."
+      },
+      {
+        "label": "Cells have no nucleus",
+        "correct": false,
+        "rationale": "Incorrect. Cell theory states all living things are made of cells, the cell is the basic unit of life, and cells come from pre-existing cells."
+      }
+    ]
+  },
+  {
+    "id": "item-109",
+    "subject": "biology",
+    "badge": "Biology · NEB Grade 11–12 · Cell · Cell Structure & Function",
+    "mode": "Cell · Step-by-Step Process",
+    "prompt": "Which type of cell lacks a membrane-bound nucleus?",
+    "formula": "",
+    "steps": [
+      {
+        "title": "Key Idea",
+        "detail": "Prokaryotes (bacteria) lack a membrane-bound nucleus; their DNA lies in the nucleoid region."
+      },
+      {
+        "title": "Recall",
+        "detail": "Prokaryotic cell is the correct choice."
+      }
+    ],
+    "hint": "Think about the main role of each cell structure.",
+    "options": [
+      {
+        "label": "Prokaryotic cell",
+        "correct": true,
+        "rationale": "Correct. Prokaryotes (bacteria) lack a membrane-bound nucleus; their DNA lies in the nucleoid region."
+      },
+      {
+        "label": "Eukaryotic cell",
+        "correct": false,
+        "rationale": "Incorrect. Prokaryotes (bacteria) lack a membrane-bound nucleus; their DNA lies in the nucleoid region."
+      },
+      {
+        "label": "Plant cell",
+        "correct": false,
+        "rationale": "Incorrect. Prokaryotes (bacteria) lack a membrane-bound nucleus; their DNA lies in the nucleoid region."
+      },
+      {
+        "label": "Fungal cell",
+        "correct": false,
+        "rationale": "Incorrect. Prokaryotes (bacteria) lack a membrane-bound nucleus; their DNA lies in the nucleoid region."
+      }
+    ]
   }
 ]
