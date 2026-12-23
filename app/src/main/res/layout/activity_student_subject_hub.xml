@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/android:windowBackground">
+    android:background="?attr/lumoraCanvas">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_hub"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/nav_student"
+        android:clipToPadding="false"
         android:fillViewport="true"
         android:scrollbars="none">
 
@@ -16,75 +18,190 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_marginBottom="16dp"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="12dp">
+                android:orientation="horizontal">
 
-                <Button
+                <ImageView
                     android:id="@+id/btn_back"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:text="←"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline"
-                    android:textSize="20sp" />
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Back"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_back"
+                    app:tint="?attr/lumoraInk" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="12dp"
                     android:orientation="vertical">
 
                     <TextView
                         android:id="@+id/tv_subject_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_bold"
                         android:text="Subject"
-                        android:textColor="?attr/colorPrimary"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
+                        android:textColor="?attr/lumoraPrimary"
+                        android:textSize="26sp" />
 
                     <TextView
                         android:id="@+id/tv_subject_desc"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="12sp" />
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Lessons, materials, quizzes &amp; notices"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tv_hub_offline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Offline · cached"
-                        android:textColor="@color/accent_warning"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_offline_pill"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="Offline · showing cached content"
+                        android:textColor="?attr/lumoraInk"
                         android:textSize="11sp"
-                        android:textStyle="bold"
                         android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btn_hub_downloads"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_download_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_download"
+                        app:tint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Downloads"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:scrollbars="none"
-                android:layout_marginBottom="12dp">
+                android:layout_marginBottom="14dp"
+                android:scrollbars="none">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <Button android:id="@+id/tab_lessons" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Lessons" android:textSize="13sp" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/tab_materials" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Study Materials" android:textSize="13sp" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/tab_quizzes" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Quizzes" android:textSize="13sp" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/tab_assignments" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Assignments" android:textSize="13sp" android:layout_marginEnd="6dp" />
-                    <Button android:id="@+id/tab_notices" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Notices" android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/tab_lessons"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_pill_selected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Lessons"
+                        android:textColor="?attr/lumoraOnPrimary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tab_materials"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_pill_unselected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Materials"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tab_quizzes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_pill_unselected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Quizzes"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tab_assignments"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_pill_unselected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Assignments"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tab_notices"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_pill_unselected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Notices"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -92,16 +209,17 @@
                 android:id="@+id/tv_progress_summary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary_light"
-                android:textSize="12sp"
-                android:layout_marginBottom="10dp" />
+                android:layout_marginBottom="14dp"
+                android:fontFamily="@font/lexend_regular"
+                android:textColor="?attr/lumoraInkSecondary"
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:id="@+id/container_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -110,5 +228,8 @@
         layout="@layout/nav_student"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true" />
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp" />
 </RelativeLayout>

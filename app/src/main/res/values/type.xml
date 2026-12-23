@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.Lumora.Display" parent="TextAppearance.AppCompat.Display1">
+        <item name="android:fontFamily">@font/lexend_bold</item>
+        <item name="android:textSize">27sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/lumoraInk</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Lumora.Headline" parent="TextAppearance.AppCompat.Headline">
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:textColor">?attr/lumoraInk</item>
+    </style>
+
+    <style name="TextAppearance.Lumora.Title" parent="TextAppearance.AppCompat.Title">
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">?attr/lumoraInk</item>
+    </style>
+
+    <style name="TextAppearance.Lumora.Body" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:fontFamily">@font/lexend_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/lumoraInk</item>
+        <item name="android:lineSpacingExtra">5dp</item>
+    </style>
+
+    <style name="TextAppearance.Lumora.Label" parent="TextAppearance.AppCompat.Body2">
+        <item name="android:fontFamily">@font/lexend_medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/lumoraInk</item>
+    </style>
+
+    <style name="TextAppearance.Lumora.Caption" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:fontFamily">@font/lexend_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/lumoraInkSecondary</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+</resources>

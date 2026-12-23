@@ -154,9 +154,12 @@ create policy materials_read on public.study_materials
   for select using (
     public.is_supervisor()
     or public.is_approved_teacher_for(subject_id)
-    -- students: only materials of published lessons in active subjects
+    -- students: only materials of published lessons in active subjects,
+    -- and never unpublished drafts (e.g. AI conversion awaiting teacher review)
     or (
       public.is_role('student')
+      and study_materials.is_published
+      and study_materials.conversion_status <> 'needs_review'
       and exists (
         select 1 from public.lessons l
         join public.subjects s on s.id = l.subject_id
@@ -164,8 +167,13 @@ create policy materials_read on public.study_materials
           and l.is_published and s.is_active
       )
     )
-    -- standalone materials (lesson_id null) visible to all authenticated
-    or (lesson_id is null and auth.uid() is not null)
+    -- standalone published materials (lesson_id null) visible to all authenticated
+    or (
+      lesson_id is null
+      and auth.uid() is not null
+      and study_materials.is_published
+      and study_materials.conversion_status <> 'needs_review'
+    )
   );
 
 drop policy if exists materials_teacher_write on public.study_materials;

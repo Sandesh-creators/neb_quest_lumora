@@ -1,11 +1,18 @@
 package com.lumora.learning.supervisor
 
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.Gravity
 import android.view.View
-import android.widget.*
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.lumora.learning.PreferencesManager
 import com.lumora.learning.R
+import com.lumora.learning.common.LumoraMotion
 import com.lumora.learning.common.UiKit
 import com.lumora.learning.data.cache.OfflineStore
 import com.lumora.learning.data.supabase.Profile
@@ -16,6 +23,8 @@ class SupervisorUsersActivity : SupervisorBaseActivity() {
 
     private var allProfiles: List<Profile> = emptyList()
     private var filter = "all"
+    private var statusFilter = "all"
+    private var query = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,7 +38,10 @@ class SupervisorUsersActivity : SupervisorBaseActivity() {
         val c = contentContainer()
         c.removeAllViews()
         if (!remoteReady()) {
-            c.addView(UiKit.emptyText(this, "Connect to Supabase to browse users."))
+            c.addView(UiKit.emptyState(
+                this, R.drawable.ic_cloud_off, "Connect to Supabase",
+                "Browse students, teachers & supervisors when you're online."
+            ))
             return
         }
         c.addView(UiKit.emptyText(this, "Loading users…"))
@@ -46,33 +58,167 @@ class SupervisorUsersActivity : SupervisorBaseActivity() {
     private fun render() {
         val c = contentContainer()
         c.removeAllViews()
-        c.addView(UiKit.text(this, "Filter by role", 13f, true, resources.getColor(R.color.text_primary_light, theme)))
-        val filters = listOf("all", "student", "teacher", "supervisor")
-        val spinner = Spinner(this)
-        spinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, filters)
-        spinner.setSelection(filters.indexOf(filter).coerceAtLeast(0))
-        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                if (filter != filters[position]) { filter = filters[position]; render() }
-            }
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
+
+        val search = EditText(this).apply {
+            hint = "Search name or email…"
+            setText(query)
+            setSingleLine(true)
+            setBackgroundResource(R.drawable.bg_input)
+            setPadding(UiKit.dp(this@SupervisorUsersActivity, 14), UiKit.dp(this@SupervisorUsersActivity, 12), UiKit.dp(this@SupervisorUsersActivity, 14), UiKit.dp(this@SupervisorUsersActivity, 12))
+            minHeight = UiKit.dp(this@SupervisorUsersActivity, 48)
+            setTextColor(UiKit.ink(this@SupervisorUsersActivity))
+            setHintTextColor(UiKit.inkSecondary(this@SupervisorUsersActivity))
         }
-        c.addView(spinner)
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                query = s?.toString().orEmpty()
+                renderList()
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+        c.addView(search)
+        c.addView(UiKit.space(this, 10))
+
+        // Role chips
+        val roleRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf("all" to "All", "student" to "Students", "teacher" to "Teachers", "supervisor" to "Supervisors").forEachIndexed { index, (key, label) ->
+            val chip = TextView(this).apply {
+                text = label
+                textSize = 11f
+                gravity = Gravity.CENTER
+                minHeight = UiKit.dp(this@SupervisorUsersActivity, 44)
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = if (index < 3) UiKit.dp(this@SupervisorUsersActivity, 4) else 0
+                }
+                setOnClickListener {
+                    if (filter != key) { filter = key; render() }
+                }
+                try { typeface = androidx.core.content.res.ResourcesCompat.getFont(this@SupervisorUsersActivity, R.font.lexend_semibold) } catch (_: Exception) {}
+            }
+            val sel = filter == key
+            chip.setTextColor(if (sel) UiKit.onPrimary(this) else UiKit.ink(this))
+            chip.setBackgroundResource(if (sel) R.drawable.bg_pill_selected else R.drawable.bg_pill_unselected)
+            roleRow.addView(chip)
+        }
+        c.addView(roleRow)
         c.addView(UiKit.space(this, 8))
 
-        val filtered = if (filter == "all") allProfiles else allProfiles.filter { it.role == filter }
-        c.addView(UiKit.text(this, "${filtered.size} user(s)", 13f, true, resources.getColor(R.color.text_secondary_light, theme)))
-        c.addView(UiKit.space(this, 6))
+        // Status chips
+        val statusRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf("all" to "Any status", "approved" to "Approved", "pending" to "Pending", "rejected" to "Rejected", "suspended" to "Suspended").forEachIndexed { index, (key, label) ->
+            val chip = TextView(this).apply {
+                text = label
+                textSize = 10f
+                gravity = Gravity.CENTER
+                minHeight = UiKit.dp(this@SupervisorUsersActivity, 40)
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = if (index < 4) UiKit.dp(this@SupervisorUsersActivity, 3) else 0
+                }
+                setOnClickListener {
+                    if (statusFilter != key) { statusFilter = key; render() }
+                }
+            }
+            val sel = statusFilter == key
+            chip.setTextColor(if (sel) UiKit.onPrimary(this) else UiKit.inkSecondary(this))
+            chip.setBackgroundResource(if (sel) R.drawable.bg_pill_selected else R.drawable.bg_pill_unselected)
+            statusRow.addView(chip)
+        }
+        c.addView(statusRow)
+        c.addView(UiKit.space(this, 12))
+
+        val listContainer = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        c.addView(listContainer)
+        renderListInto(listContainer)
+    }
+
+    private fun renderList() {
+        val root = contentContainer()
+        val listContainer = root.getChildAt(root.childCount - 1) as? LinearLayout ?: return
+        renderListInto(listContainer)
+    }
+
+    private fun renderListInto(container: LinearLayout) {
+        container.removeAllViews()
+        val filtered = allProfiles.filter { p ->
+            val matchesRole = filter == "all" || p.role == filter
+            val matchesStatus = statusFilter == "all" || p.approvalStatus == statusFilter
+            val q = query.trim()
+            val matchesQuery = q.isBlank() || p.fullName.contains(q, true) || p.email.contains(q, true)
+            matchesRole && matchesStatus && matchesQuery
+        }
+        container.addView(UiKit.text(this, "${filtered.size} user(s)", 13f, true, UiKit.inkSecondary(this)).apply {
+            setPadding(0, 0, 0, UiKit.dp(this@SupervisorUsersActivity, 8))
+        })
         if (filtered.isEmpty()) {
-            c.addView(UiKit.emptyText(this, "No users in this category."))
+            container.addView(UiKit.emptyState(
+                this, R.drawable.ic_users, "No users found",
+                "Try clearing the search or choosing a different role/status filter."
+            ))
             return
         }
-        filtered.forEach { p ->
+        filtered.forEachIndexed { index, p ->
             val card = UiKit.card(this)
-            card.addView(UiKit.text(this, p.fullName.ifBlank { "(No name)" }, 15f, true, resources.getColor(R.color.text_primary_light, theme)))
-            card.addView(UiKit.text(this, "${p.email} · ${p.role} · ${p.approvalStatus}", 12f, false, resources.getColor(R.color.text_secondary_light, theme)))
-            if (p.gradeLevel.isNotBlank()) card.addView(UiKit.text(this, "Grade: ${p.gradeLevel}", 11f, false, resources.getColor(R.color.text_secondary_light, theme)))
-            if (p.qualifications.isNotBlank()) card.addView(UiKit.text(this, "Notes: ${p.qualifications.take(120)}", 11f, false, resources.getColor(R.color.text_secondary_light, theme)))
+            val top = UiKit.row(this)
+            top.gravity = Gravity.CENTER_VERTICAL
+            val roleColor = when (p.role) {
+                "teacher" -> com.lumora.learning.common.UiKit.color(this, R.attr.lumoraPrimary)
+                "supervisor" -> UiKit.warning(this)
+                else -> UiKit.primary(this)
+            }
+            val roleIcon = when (p.role) {
+                "teacher" -> R.drawable.ic_teacher
+                "supervisor" -> R.drawable.ic_shield
+                else -> R.drawable.ic_school
+            }
+            val avatar = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(UiKit.primaryContainer(this@SupervisorUsersActivity))
+                }
+                layoutParams = LinearLayout.LayoutParams(UiKit.dp(this@SupervisorUsersActivity, 42), UiKit.dp(this@SupervisorUsersActivity, 42))
+            }
+            avatar.addView(UiKit.icon(this, roleIcon, 20, roleColor))
+            top.addView(avatar)
+            val col = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginStart = UiKit.dp(this@SupervisorUsersActivity, 12)
+                }
+            }
+            col.addView(UiKit.text(this, p.fullName.ifBlank { "(No name)" }, 15f, true, UiKit.ink(this)))
+            col.addView(UiKit.text(this, p.email, 12f, false, UiKit.inkSecondary(this)))
+            top.addView(col)
+            val roleChipBg = if (p.role == "teacher") UiKit.primaryContainer(this) else UiKit.tonal(this)
+            val roleChipFg = when (p.role) {
+                "teacher" -> UiKit.onPrimaryContainer(this)
+                "supervisor" -> UiKit.warning(this)
+                else -> UiKit.primary(this)
+            }
+            top.addView(UiKit.chip(this, p.role.replaceFirstChar { it.uppercase() }, roleChipBg, roleChipFg))
+            card.addView(top)
+
+            val meta = UiKit.row(this)
+            meta.setPadding(0, UiKit.dp(this@SupervisorUsersActivity, 8), 0, 0)
+            val statusColor = when (p.approvalStatus) {
+                "approved" -> UiKit.success(this)
+                "pending" -> UiKit.warning(this)
+                else -> UiKit.danger(this)
+            }
+            meta.addView(UiKit.chip(this, p.approvalStatus.replaceFirstChar { it.uppercase() }, UiKit.tonal(this), statusColor))
+            if (p.gradeLevel.isNotBlank()) {
+                meta.addView(UiKit.text(this, "Grade ${p.gradeLevel}", 11f, false, UiKit.inkSecondary(this)).apply {
+                    setPadding(UiKit.dp(this@SupervisorUsersActivity, 8), 0, 0, 0)
+                })
+            }
+            card.addView(meta)
+            if (p.qualifications.isNotBlank()) {
+                card.addView(UiKit.text(this, "Notes: ${p.qualifications.take(120)}", 11f, false, UiKit.inkSecondary(this)).apply {
+                    setPadding(0, UiKit.dp(this@SupervisorUsersActivity, 6), 0, 0)
+                })
+            }
             card.addView(UiKit.space(this, 8))
             val row = UiKit.row(this)
             val roleBtn = UiKit.smallButton(this, "Change Role", false)
@@ -85,13 +231,14 @@ class SupervisorUsersActivity : SupervisorBaseActivity() {
             actBtn.setOnClickListener { showActivity(p) }
             row.addView(actBtn)
             card.addView(row)
-            c.addView(card)
+            container.addView(card)
+            LumoraMotion.entranceView(card, index)
         }
     }
 
     private fun showRoleDialog(p: Profile) {
         val roles = listOf("student", "teacher", "supervisor")
-        AlertDialog.Builder(this)
+        styledDialog()
             .setTitle("Change role — ${p.fullName.ifBlank { p.email }}")
             .setSingleChoiceItems(roles.toTypedArray(), roles.indexOf(p.role).coerceAtLeast(0)) { dialog, which ->
                 val newRole = roles[which]
@@ -110,7 +257,7 @@ class SupervisorUsersActivity : SupervisorBaseActivity() {
 
     private fun showStatusDialog(p: Profile) {
         val statuses = listOf("approved", "pending", "rejected", "suspended")
-        AlertDialog.Builder(this)
+        styledDialog()
             .setTitle("Set approval status — ${p.fullName.ifBlank { p.email }}")
             .setSingleChoiceItems(statuses.toTypedArray(), statuses.indexOf(p.approvalStatus).coerceAtLeast(0)) { dialog, which ->
                 val status = statuses[which]
@@ -142,7 +289,7 @@ class SupervisorUsersActivity : SupervisorBaseActivity() {
             }
             val avg = if (totalQ > 0) score * 100 / totalQ else 0
             runOnUiThread {
-                AlertDialog.Builder(this)
+                styledDialog()
                     .setTitle("Activity — ${p.fullName.ifBlank { p.email }}")
                     .setMessage("Role: ${p.role}\nStatus: ${p.approvalStatus}\n\nLessons read: $progCount\nQuiz attempts: ${attemptArr.length()}\nAverage quiz score: $avg%")
                     .setPositiveButton("Close", null)

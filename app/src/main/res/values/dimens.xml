@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4dp spacing grid -->
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_8">32dp</dimen>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="section_spacing">24dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_padding_large">20dp</dimen>
+
+    <!-- Radii -->
+    <dimen name="radius_small">12dp</dimen>
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_large">24dp</dimen>
+    <dimen name="radius_pill">28dp</dimen>
+
+    <!-- Touch targets: never below 48dp -->
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="bottom_nav_height">68dp</dimen>
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="content_max_width">640dp</dimen>
+</resources>

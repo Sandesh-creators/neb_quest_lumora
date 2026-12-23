@@ -48,5 +48,6 @@ dependencies {
     implementation("androidx.cardview:cardview:1.0.0")
     implementation("com.google.android.material:material:1.11.0")
 
-    // Supabase via HTTPS REST using built-in HttpURLConnection + org.json (zero extra deps)
+    // Supabase HTTPS REST (HttpURLConnection) + OkHttp for streaming offline downloads
+    implementation("com.squareup.okhttp3:okhttp:4.11.0")
 }

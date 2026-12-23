@@ -162,15 +162,46 @@ object SupabaseRepository {
     }
 
     fun createMaterial(m: StudyMaterial): Result<Unit> = runCatching {
+        createMaterialReturningId(m).getOrThrow()
+        Unit
+    }
+
+    fun createMaterialReturningId(m: StudyMaterial): Result<String> = runCatching {
         val payload = JSONObject().apply {
-            put("lesson_id", m.lessonId); put("subject_id", m.subjectId)
+            put("lesson_id", m.lessonId ?: JSONObject.NULL); put("subject_id", m.subjectId)
             put("uploaded_by", uid()); put("title", m.title)
             put("material_type", m.materialType); put("storage_path", m.storagePath)
             put("external_url", m.externalUrl); put("note_text", m.noteText)
             put("file_size_bytes", m.fileSizeBytes); put("is_required", m.isRequired)
+            put("is_published", m.isPublished)
+            if (m.materialType == "markdown" || m.conversionStatus != "none" || m.convertedMdPath.isNotBlank()) {
+                put("converted_md_path", m.convertedMdPath)
+                put("conversion_status", m.conversionStatus.ifBlank { "none" })
+                put("conversion_error", m.conversionError)
+                if (m.sourceMaterialId != null) put("source_material_id", m.sourceMaterialId)
+            }
         }
         val r = SupabaseClient.insert("study_materials", payload, token())
         if (!r.ok) error(parseError(r.body))
+        val arr = r.jsonArray()
+        arr?.optJSONObject(0)?.optString("id") ?: ""
+    }
+
+    fun updateMaterial(materialId: String, payload: JSONObject): Result<Unit> = runCatching {
+        val r = SupabaseClient.update("study_materials", "id=eq.$materialId", payload, token())
+        if (!r.ok) error(parseError(r.body))
+    }
+
+    fun updateMaterialConversion(materialId: String, status: String, extra: JSONObject = JSONObject()): Result<Unit> = runCatching {
+        val payload = JSONObject().apply {
+            put("conversion_status", status)
+            val keys = extra.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                put(k, extra.get(k))
+            }
+        }
+        updateMaterial(materialId, payload).getOrThrow()
     }
 
     // ---------- Questions ----------
@@ -394,7 +425,8 @@ object SupabaseRepository {
             orderIndex = o.optInt("order_index", 0),
             isPublished = o.optBoolean("is_published", false),
             estimatedMinutes = o.optInt("estimated_minutes", 20),
-            difficulty = o.optString("difficulty", "beginner")
+            difficulty = o.optString("difficulty", "beginner"),
+            updatedAt = o.optString("updated_at", "")
         )
     }
 
@@ -408,7 +440,13 @@ object SupabaseRepository {
         externalUrl = o.optString("external_url", ""),
         noteText = o.optString("note_text", ""),
         isRequired = o.optBoolean("is_required", false),
-        fileSizeBytes = o.optLong("file_size_bytes", 0)
+        fileSizeBytes = o.optLong("file_size_bytes", 0),
+        updatedAt = o.optString("updated_at", ""),
+        isPublished = o.optBoolean("is_published", true),
+        convertedMdPath = o.optString("converted_md_path", ""),
+        conversionStatus = o.optString("conversion_status", "none").ifBlank { "none" },
+        conversionError = o.optString("conversion_error", ""),
+        sourceMaterialId = o.optString("source_material_id", "").takeIf { it.isNotBlank() }
     )
 
     private fun questionFrom(o: JSONObject): QuestionItemRemote {

@@ -1,29 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_student_dock"
+    android:elevation="6dp"
     android:orientation="horizontal"
-    android:background="@color/card_bg_light"
-    android:padding="4dp">
+    android:padding="6dp">
 
-    <LinearLayout android:id="@+id/nav_home" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏠" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Home" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+    <LinearLayout
+        android:id="@+id/nav_home"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginEnd="2dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_student_nav_active"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/nav_home_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_home"
+            app:tint="?attr/lumoraOnPrimaryContainer" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Home"
+            android:textColor="?attr/lumoraOnPrimaryContainer"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/nav_subjects" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📚" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subjects" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/nav_subjects"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginEnd="2dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/nav_subjects_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_subjects"
+            app:tint="?attr/lumoraInkSecondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Subjects"
+            android:textColor="?attr/lumoraInkSecondary"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/nav_lessons" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📖" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lessons" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/nav_lessons"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginEnd="2dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/nav_lessons_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_lesson"
+            app:tint="?attr/lumoraInkSecondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Lessons"
+            android:textColor="?attr/lumoraInkSecondary"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/nav_games" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎮" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Games" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/nav_games"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginEnd="2dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/nav_games_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_game"
+            app:tint="?attr/lumoraInkSecondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Games"
+            android:textColor="?attr/lumoraInkSecondary"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/nav_progress" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📈" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Progress" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/nav_progress"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/nav_progress_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_progress"
+            app:tint="?attr/lumoraInkSecondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Progress"
+            android:textColor="?attr/lumoraInkSecondary"
+            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

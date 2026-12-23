@@ -29,6 +29,8 @@
         <activity android:name=".ProgressActivity" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
         <activity android:name=".reader.MaterialReaderActivity" android:exported="false" />
+        <activity android:name=".reader.MarkdownViewerActivity" android:exported="false" />
+        <activity android:name=".student.DownloadManagerActivity" android:exported="false" />
 
         <!-- Teacher workspace -->
         <activity android:name=".teacher.TeacherHomeActivity" android:exported="false" android:theme="@style/Theme.Lumora.Teacher" />
@@ -36,6 +38,7 @@
         <activity android:name=".teacher.TeacherQuestionsActivity" android:exported="false" android:theme="@style/Theme.Lumora.Teacher" />
         <activity android:name=".teacher.TeacherAssignmentsActivity" android:exported="false" android:theme="@style/Theme.Lumora.Teacher" />
         <activity android:name=".teacher.TeacherGradebookActivity" android:exported="false" android:theme="@style/Theme.Lumora.Teacher" />
+        <activity android:name=".teacher.MarkdownEditorActivity" android:exported="false" android:theme="@style/Theme.Lumora.Teacher" />
 
         <!-- Supervisor workspace -->
         <activity android:name=".supervisor.SupervisorHomeActivity" android:exported="false" android:theme="@style/Theme.Lumora.Supervisor" />

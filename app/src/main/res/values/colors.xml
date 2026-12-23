@@ -1,35 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Light Mode -->
-    <color name="bg_light">#FFF5F5F0</color>
-    <color name="bg_dark">#0B0E17</color>
-    <color name="surface_light">#FFFFFF</color>
-    <color name="surface_dark">#121626</color>
-    <color name="text_primary_light">#1F2937</color>
-    <color name="text_primary_dark">#F8FAFC</color>
-    <color name="text_secondary_light">#6B7280</color>
-    <color name="text_secondary_dark">#CBD5E1</color>
-    <color name="accent_primary">#8B5CF6</color>
-    <color name="accent_secondary">#3B82F6</color>
-    <color name="accent_success">#10B981</color>
-    <color name="accent_warning">#F59E0B</color>
-    <color name="card_bg_light">#F3F4F6</color>
-    <color name="card_bg_dark">#1E2433</color>
-    <color name="divider_light">#E5E7EB</color>
-    <color name="divider_dark">#334155</color>
-    <color name="physics">#8B5CF6</color>
-    <color name="chemistry">#EF4444</color>
-    <color name="mathematics">#3B82F6</color>
-    <color name="biology">#10B981</color>
-    <color name="glass_light">#80FFFFFF</color>
-    <color name="glass_dark">#80121626</color>
-    <!-- Selected tab text needs to be white/contrast -->
-    <color name="tab_selected_text_light">#FFFFFF</color>
-    <color name="tab_selected_text_dark">#FFFFFF</color>
-    <color name="tab_unselected_text_light">#6B7280</color>
-    <color name="tab_unselected_text_dark">#9CA3AF</color>
+    <!-- ================= Lumora Design System — Light ================= -->
+    <!-- Base surfaces -->
+    <color name="lumora_canvas">#F7F7F3</color>
+    <color name="lumora_card">#FFFFFF</color>
+    <color name="lumora_tonal">#EFEFE9</color>
+    <color name="lumora_hairline">#E4E4DC</color>
+    <color name="lumora_ink">#171923</color>
+    <color name="lumora_ink_secondary">#5A6070</color>
+    <color name="lumora_input">#F4F4EF</color>
+    <color name="lumora_scrim">#66171923</color>
+
+    <!-- Role: Student (Calm Explorer) -->
+    <color name="student_primary">#5B6AF0</color>
+    <color name="student_on_primary">#FFFFFF</color>
+    <color name="student_container">#E4E7FF</color>
+    <color name="student_on_container">#232C86</color>
+    <color name="student_accent">#F59E0B</color>
+    <color name="success_mint">#10B981</color>
+    <color name="success_mint_container">#D9F8EC</color>
+
+    <!-- Role: Teacher (Focused Studio) -->
     <color name="teacher_primary">#0D9488</color>
+    <color name="teacher_on_primary">#FFFFFF</color>
+    <color name="teacher_container">#D5F5F1</color>
+    <color name="teacher_on_container">#0B4A44</color>
     <color name="teacher_accent">#10B981</color>
-    <color name="supervisor_primary">#475569</color>
+    <color name="teacher_secondary">#475569</color>
+
+    <!-- Role: Supervisor (Command Console) -->
+    <color name="supervisor_primary">#334155</color>
+    <color name="supervisor_on_primary">#FFFFFF</color>
+    <color name="supervisor_container">#E2E8F0</color>
+    <color name="supervisor_on_container">#1E293B</color>
     <color name="supervisor_accent">#D97706</color>
+
+    <!-- Role chrome (distinct app identities) -->
+    <color name="teacher_chrome_start">#0D9488</color>
+    <color name="teacher_chrome_end">#0F766E</color>
+    <color name="teacher_chrome_ink">#FFFFFF</color>
+    <color name="teacher_chrome_muted">#CCFBF1</color>
+    <color name="supervisor_chrome_start">#1E293B</color>
+    <color name="supervisor_chrome_end">#334155</color>
+    <color name="supervisor_chrome_ink">#F8FAFC</color>
+    <color name="supervisor_chrome_muted">#CBD5E1</color>
+    <color name="supervisor_nav_bg">#0F172A</color>
+    <color name="supervisor_nav_ink">#CBD5E1</color>
+    <color name="supervisor_nav_muted">#94A3B8</color>
+    <color name="supervisor_nav_active_bg">#F59E0B</color>
+    <color name="supervisor_nav_active_ink">#0F172A</color>
+
+    <!-- Role helpers (used by themes) -->
+    <color name="primary_student">@color/student_primary</color>
+    <color name="primary_teacher">@color/teacher_primary</color>
+    <color name="primary_supervisor">@color/supervisor_primary</color>
+    <color name="on_primary_role">#FFFFFF</color>
+
+    <!-- Subject colour coding -->
+    <color name="physics">#7C3AED</color>
+    <color name="mathematics">#2563EB</color>
+    <color name="chemistry">#DC2626</color>
+    <color name="biology">#059669</color>
+    <color name="tint_physics">#F3EEFF</color>
+    <color name="tint_mathematics">#ECF3FF</color>
+    <color name="tint_chemistry">#FEF0F0</color>
+    <color name="tint_biology">#ECFDF5</color>
+    <color name="on_tint_physics">#4C1D95</color>
+    <color name="on_tint_mathematics">#1E3A8A</color>
+    <color name="on_tint_chemistry">#991B1B</color>
+    <color name="on_tint_biology">#065F46</color>
+
+    <!-- Tonal status -->
+    <color name="success">#10B981</color>
+    <color name="success_container">#D9F8EC</color>
+    <color name="warning">#D97706</color>
+    <color name="warning_container">#FEF3C7</color>
+    <color name="danger">#DC2626</color>
+    <color name="danger_container">#FEE2E2</color>
+    <color name="info">#2563EB</color>
+    <color name="info_container">#DBEAFE</color>
+
+    <!-- ============== Legacy semantic aliases (kept for compatibility) ============== -->
+    <color name="bg_light">@color/lumora_canvas</color>
+    <color name="bg_dark">#0C101B</color>
+    <color name="surface_light">@color/lumora_card</color>
+    <color name="surface_dark">#0C101B</color>
+    <color name="text_primary_light">@color/lumora_ink</color>
+    <color name="text_primary_dark">#F4F6FB</color>
+    <color name="text_secondary_light">@color/lumora_ink_secondary</color>
+    <color name="text_secondary_dark">#9AA4B8</color>
+    <color name="accent_primary">@color/student_primary</color>
+    <color name="accent_secondary">#2563EB</color>
+    <color name="accent_success">@color/success</color>
+    <color name="accent_warning">@color/warning</color>
+    <color name="card_bg_light">@color/lumora_card</color>
+    <color name="card_bg_dark">@color/lumora_tonal</color>
+    <color name="divider_light">@color/lumora_hairline</color>
+    <color name="divider_dark">#2A344D</color>
+    <color name="glass_light">#CCFFFFFF</color>
+    <color name="glass_dark">#CC121626</color>
+    <color name="tab_selected_text_light">@color/on_primary_role</color>
+    <color name="tab_selected_text_dark">#0C101B</color>
+    <color name="tab_unselected_text_light">@color/lumora_ink_secondary</color>
+    <color name="tab_unselected_text_dark">#9AA4B8</color>
+    <color name="btn_primary_text">@color/on_primary_role</color>
+
+    <!-- High-contrast tokens (used by ThemeOverlay.Lumora.HighContrast) -->
+    <color name="hc_canvas">#000000</color>
+    <color name="hc_card">#000000</color>
+    <color name="hc_tonal">#111111</color>
+    <color name="hc_hairline">#FFFFFF</color>
+    <color name="hc_ink">#FFFFFF</color>
+    <color name="hc_ink_secondary">#F2F2F2</color>
+    <color name="hc_primary">#FFE600</color>
+    <color name="hc_on_primary">#000000</color>
+    <color name="hc_primary_container">#222200</color>
+    <color name="hc_on_primary_container">#FFE600</color>
+    <color name="hc_accent">#FFE600</color>
 </resources>

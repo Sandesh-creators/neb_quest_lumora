@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Motion tokens (ms) -->
+    <integer name="motion_micro">140</integer>
+    <integer name="motion_standard">240</integer>
+    <integer name="motion_emphasized">380</integer>
+    <integer name="motion_stagger">45</integer>
+    <integer name="motion_stagger_cap">6</integer>
+    <integer name="motion_shimmer">1100</integer>
+    <integer name="motion_progress">500</integer>
+    <integer name="motion_theme_fade">220</integer>
+    <integer name="motion_press">110</integer>
+</resources>

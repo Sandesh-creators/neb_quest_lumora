@@ -169,4 +169,23 @@ object SupabaseClient {
     }
 
     fun publicStorageUrl(bucket: String, path: String): String = "$baseUrl/storage/v1/object/public/$bucket/$path"
+
+    /** Invoke a Supabase Edge Function (synchronous, call from background thread). */
+    fun invokeFunction(name: String, payload: JSONObject, token: String?, timeoutMs: Int = 130000): ApiResult {
+        return try {
+            val conn = URL("$baseUrl/functions/v1/$name").openConnection() as HttpURLConnection
+            conn.requestMethod = "POST"
+            conn.connectTimeout = 15000
+            conn.readTimeout = timeoutMs
+            conn.setRequestProperty("apikey", anonKey)
+            conn.setRequestProperty("Content-Type", "application/json")
+            conn.setRequestProperty("Accept", "application/json")
+            conn.setRequestProperty("Authorization", "Bearer ${token?.takeIf { it.isNotBlank() } ?: anonKey}")
+            conn.doOutput = true
+            OutputStreamWriter(conn.outputStream).use { it.write(payload.toString()) }
+            read(conn)
+        } catch (e: Exception) {
+            ApiResult(500, JSONObject().put("error", e.message ?: "Network error").toString())
+        }
+    }
 }

@@ -1,29 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_supervisor_nav"
     android:orientation="horizontal"
-    android:background="@color/card_bg_light"
-    android:padding="4dp">
+    android:paddingStart="8dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
 
-    <LinearLayout android:id="@+id/sup_nav_overview" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏛" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Overview" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+    <LinearLayout
+        android:id="@+id/sup_nav_overview"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_supervisor_nav_active"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/sup_nav_overview_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_shield"
+            app:tint="@color/supervisor_nav_active_ink" />
+
+        <TextView
+            android:id="@+id/sup_nav_overview_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Overview"
+            android:textColor="@color/supervisor_nav_active_ink"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/sup_nav_approvals" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⏳" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Teachers" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/sup_nav_approvals"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="4dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/sup_nav_approvals_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_teacher"
+            app:tint="@color/supervisor_nav_muted" />
+
+        <TextView
+            android:id="@+id/sup_nav_approvals_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Teachers"
+            android:textColor="@color/supervisor_nav_ink"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/sup_nav_subjects" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📚" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subjects" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/sup_nav_subjects"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="4dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/sup_nav_subjects_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_subjects"
+            app:tint="@color/supervisor_nav_muted" />
+
+        <TextView
+            android:id="@+id/sup_nav_subjects_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Subjects"
+            android:textColor="@color/supervisor_nav_ink"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/sup_nav_users" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="👥" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Users" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/sup_nav_users"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="4dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/sup_nav_users_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_users"
+            app:tint="@color/supervisor_nav_muted" />
+
+        <TextView
+            android:id="@+id/sup_nav_users_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Users"
+            android:textColor="@color/supervisor_nav_ink"
+            android:textSize="11sp" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/sup_nav_notices" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📢" android:textSize="18sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notices" android:textColor="?attr/colorPrimary" android:textSize="11sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/sup_nav_notices"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="4dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/sup_nav_notices_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_notifications"
+            app:tint="@color/supervisor_nav_muted" />
+
+        <TextView
+            android:id="@+id/sup_nav_notices_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/lexend_semibold"
+            android:text="Notices"
+            android:textColor="@color/supervisor_nav_ink"
+            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

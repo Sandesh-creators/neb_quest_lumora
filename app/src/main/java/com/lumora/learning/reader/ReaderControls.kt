@@ -8,12 +8,20 @@ import android.widget.TextView
 import com.lumora.learning.PreferencesManager
 import com.lumora.learning.R
 import com.lumora.learning.SpeechHelper
+import com.lumora.learning.common.AccessibilityStyler
 import com.lumora.learning.common.LumoraApp
-import androidx.appcompat.app.AppCompatDelegate
+import com.lumora.learning.common.LumoraMotion
 
 /** Wires the shared accessibility/read-aloud control panel used in lesson and material readers. */
 object ReaderControls {
-    fun bind(activity: Activity, root: View, tts: SpeechHelper, readTextProvider: () -> String) {
+    fun bind(
+        activity: Activity,
+        root: View,
+        tts: SpeechHelper,
+        readTextProvider: () -> String,
+        onTtsStart: (() -> Unit)? = null,
+        onTtsStop: (() -> Unit)? = null
+    ) {
         val seekFont = root.findViewById<SeekBar>(R.id.seek_font)
         val seekLine = root.findViewById<SeekBar>(R.id.seek_line)
         val seekLetter = root.findViewById<SeekBar>(R.id.seek_letter)
@@ -21,7 +29,6 @@ object ReaderControls {
         val tvLine = root.findViewById<TextView>(R.id.tv_line_label)
         val tvLetter = root.findViewById<TextView>(R.id.tv_letter_label)
 
-        // Map current prefs to seek positions
         fun fontToProgress(scale: Float): Int = ((scale - 0.85f) / 0.075f).toInt().coerceIn(0, 10)
         fun lineToProgress(v: Float): Int = ((v - 0.8f) / 0.1f).toInt().coerceIn(0, 10)
         fun letterToProgress(v: Float): Int = ((v / 0.015f).toInt()).coerceIn(0, 10)
@@ -38,10 +45,7 @@ object ReaderControls {
         updateLabels()
 
         val applyPrefs = {
-            (activity as? com.lumora.learning.common.BaseActivity)?.let { base ->
-                // call protected applyAccessibility through public helper
-                AccessibilityApplier.apply(activity)
-            }
+            AccessibilityStyler.apply(activity)
         }
 
         seekFont.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -72,15 +76,27 @@ object ReaderControls {
             override fun onStopTrackingTouch(sb: SeekBar?) {}
         })
 
-        root.findViewById<Button>(R.id.btn_read_aloud).setOnClickListener {
+        val btnRead = root.findViewById<Button>(R.id.btn_read_aloud)
+        val btnStop = root.findViewById<Button>(R.id.btn_stop_aloud)
+        // TTS controls appear/activate only when TTS is enabled in Settings
+        val ttsOn = PreferencesManager.isTtsEnabled()
+        btnRead.visibility = if (ttsOn) View.VISIBLE else View.GONE
+        btnStop.visibility = if (ttsOn) View.VISIBLE else View.GONE
+        btnRead.setOnClickListener {
             if (!PreferencesManager.isTtsEnabled()) {
                 LumoraApp.showToast(activity, "Text-to-Speech is off. Enable it in Settings.")
             } else {
                 tts.speak(readTextProvider())
                 LumoraApp.showToast(activity, "Reading aloud…")
+                LumoraMotion.pulse(btnRead, 0.7f, 1f)
+                onTtsStart?.invoke()
             }
         }
-        root.findViewById<Button>(R.id.btn_stop_aloud).setOnClickListener { tts.stop() }
+        btnStop.setOnClickListener {
+            LumoraMotion.stopPulse(btnRead)
+            tts.stop()
+            onTtsStop?.invoke()
+        }
 
         val btnTheme = root.findViewById<Button>(R.id.btn_reader_theme)
         val btnContrast = root.findViewById<Button>(R.id.btn_reader_contrast)
@@ -92,8 +108,7 @@ object ReaderControls {
         btnTheme.setOnClickListener {
             val dark = !PreferencesManager.isDarkMode()
             PreferencesManager.setDarkMode(dark)
-            AppCompatDelegate.setDefaultNightMode(if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO)
-            activity.recreate()
+            LumoraApp.refreshTheme(activity)
         }
         btnContrast.setOnClickListener {
             PreferencesManager.setHighContrast(!PreferencesManager.isHighContrast())
@@ -109,8 +124,6 @@ object ReaderControls {
 /** Public bridge to re-apply BaseActivity accessibility settings after live changes. */
 object AccessibilityApplier {
     fun apply(activity: Activity) {
-        if (activity is com.lumora.learning.common.BaseActivity) {
-            activity.reapplyAccessibility()
-        }
+        AccessibilityStyler.apply(activity)
     }
 }

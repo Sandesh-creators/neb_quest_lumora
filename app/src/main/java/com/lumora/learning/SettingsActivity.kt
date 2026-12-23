@@ -10,10 +10,15 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import com.lumora.learning.common.BaseActivity
+import com.lumora.learning.common.DownloadUi
 import com.lumora.learning.common.LumoraApp
+import com.lumora.learning.common.LumoraMotion
+import com.lumora.learning.common.UiKit
+import com.lumora.learning.data.cache.DownloadManager
 import com.lumora.learning.data.cache.LocalCache
 import com.lumora.learning.data.cache.OfflineStore
 import com.lumora.learning.data.supabase.SupabaseRepository
+import com.lumora.learning.student.DownloadManagerActivity
 
 class SettingsActivity : BaseActivity() {
 
@@ -26,6 +31,48 @@ class SettingsActivity : BaseActivity() {
         applyAccessibility()
         loadPreferences()
         setupClicks()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshStorageSummary()
+        refreshCacheStatus()
+    }
+
+    private fun refreshStorageSummary() {
+        val tv = findViewById<TextView>(R.id.tv_storage_summary) ?: return
+        try {
+            val summary = DownloadManager.storageSummary(this)
+            tv.text = if (summary.count == 0) {
+                "Manage offline lessons, materials & storage"
+            } else {
+                "${DownloadUi.formatSize(summary.totalBytes).ifBlank { "0 B" }} used · ${summary.count} offline item(s)"
+            }
+        } catch (_: Exception) {}
+    }
+
+    private fun refreshCacheStatus() {
+        val online = OfflineStore.isOnline(this) && SupabaseRepository.isConfigured()
+        val pending = (LocalCache.readArray(this, "pending_attempts")?.length() ?: 0) +
+                (LocalCache.readArray(this, "pending_progress")?.length() ?: 0)
+        val sqlPending = try {
+            DownloadManager.getAll(this).count { it.status == "queued" || it.status == "downloading" }
+        } catch (_: Exception) { 0 }
+        val cachedSubjects = LocalCache.getSubjects(this)?.length() ?: 0
+        findViewById<TextView>(R.id.tv_cache_status).text =
+            "Offline cache: $cachedSubjects subject(s) cached · $pending queued sync item(s)" +
+                (if (sqlPending > 0) " · $sqlPending download(s) pending" else "") +
+                " · ${if (online) "Online" else "Offline mode"}"
+    }
+
+    private fun updateFontFamilyUi() {
+        val isDyslexic = PreferencesManager.getFontFamily() == "opendyslexic"
+        val lexend = findViewById<TextView>(R.id.btn_font_lexend)
+        val dyslexic = findViewById<TextView>(R.id.btn_font_opendyslexic)
+        lexend.setTextColor(if (!isDyslexic) UiKit.onPrimary(this) else UiKit.ink(this))
+        lexend.setBackgroundResource(if (!isDyslexic) R.drawable.bg_pill_selected else R.drawable.bg_pill_unselected)
+        dyslexic.setTextColor(if (isDyslexic) UiKit.onPrimary(this) else UiKit.ink(this))
+        dyslexic.setBackgroundResource(if (isDyslexic) R.drawable.bg_pill_selected else R.drawable.bg_pill_unselected)
     }
 
     private fun loadPreferences() {
@@ -50,9 +97,7 @@ class SettingsActivity : BaseActivity() {
         tvLine.text = "Line spacing: ${"%.1f".format(PreferencesManager.getLineSpacing())}x"
         tvLetter.text = "Letter spacing: ${"%.2f".format(PreferencesManager.getLetterSpacing())}em"
 
-        val applyPrefs = {
-            reapplyAccessibility()
-        }
+        val applyPrefs = { reapplyAccessibility() }
         seekFont.setOnSeekBarChangeListener(simpleSeek { progress ->
             PreferencesManager.setFontScale(0.85f + progress * 0.075f)
             tvFont.text = "Font size: ${"%.2f".format(PreferencesManager.getFontScale())}x"
@@ -69,12 +114,9 @@ class SettingsActivity : BaseActivity() {
             applyPrefs()
         })
 
-        val online = OfflineStore.isOnline(this) && SupabaseRepository.isConfigured()
-        val pending = (LocalCache.readArray(this, "pending_attempts")?.length() ?: 0) +
-                (LocalCache.readArray(this, "pending_progress")?.length() ?: 0)
-        val cachedSubjects = LocalCache.getSubjects(this)?.length() ?: 0
-        findViewById<TextView>(R.id.tv_cache_status).text =
-            "Offline cache: $cachedSubjects subject(s) cached · $pending queued sync item(s) · ${if (online) "Online" else "Offline mode"}"
+        updateFontFamilyUi()
+        refreshStorageSummary()
+        refreshCacheStatus()
     }
 
     private fun simpleSeek(onChange: (Int) -> Unit) = object : SeekBar.OnSeekBarChangeListener {
@@ -87,6 +129,27 @@ class SettingsActivity : BaseActivity() {
 
     private fun setupClicks() {
         findViewById<View>(R.id.btn_back).setOnClickListener { finish() }
+
+        findViewById<View>(R.id.btn_storage_downloads).setOnClickListener {
+            startActivity(Intent(this, DownloadManagerActivity::class.java))
+        }
+
+        val lexend = findViewById<View>(R.id.btn_font_lexend)
+        LumoraMotion.bindPressScale(lexend)
+        lexend.setOnClickListener {
+            PreferencesManager.setFontFamily("lexend")
+            updateFontFamilyUi()
+            reapplyAccessibility()
+            LumoraMotion.pop(lexend, 1.04f)
+        }
+        val dyslexic = findViewById<View>(R.id.btn_font_opendyslexic)
+        LumoraMotion.bindPressScale(dyslexic)
+        dyslexic.setOnClickListener {
+            PreferencesManager.setFontFamily("opendyslexic")
+            updateFontFamilyUi()
+            reapplyAccessibility()
+            LumoraMotion.pop(dyslexic, 1.04f)
+        }
 
         findViewById<CheckBox>(R.id.cb_tts).setOnCheckedChangeListener { _, checked ->
             PreferencesManager.setTtsEnabled(checked)
@@ -118,6 +181,7 @@ class SettingsActivity : BaseActivity() {
             PreferencesManager.setFontScale(1.0f)
             PreferencesManager.setLineSpacing(1.0f)
             PreferencesManager.setLetterSpacing(0f)
+            PreferencesManager.setFontFamily("lexend")
             LumoraApp.showToast(this, "Preferences reset")
             recreate()
         }
@@ -126,7 +190,7 @@ class SettingsActivity : BaseActivity() {
     }
 
     private fun confirmSignOut() {
-        AlertDialog.Builder(this)
+        styledDialog()
             .setTitle("Sign out")
             .setMessage("Sign out of Lumora?")
             .setPositiveButton("Sign out") { _, _ ->

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/lumoraPrimaryContainer" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item
+        android:width="22dp"
+        android:height="3dp"
+        android:gravity="top|center_horizontal"
+        android:top="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/lumoraPrimary" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</layer-list>

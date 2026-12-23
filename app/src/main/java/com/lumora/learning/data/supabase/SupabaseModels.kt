@@ -32,7 +32,8 @@ data class Lesson(
     val orderIndex: Int = 0,
     val isPublished: Boolean = false,
     val estimatedMinutes: Int = 20,
-    val difficulty: String = "beginner"
+    val difficulty: String = "beginner",
+    val updatedAt: String = ""
 )
 
 data class StudyMaterial(
@@ -40,12 +41,19 @@ data class StudyMaterial(
     val lessonId: String?,
     val subjectId: String,
     val title: String,
-    val materialType: String, // pdf|image|document|link|note
+    val materialType: String, // pdf|image|document|link|note|markdown
     val storagePath: String = "",
     val externalUrl: String = "",
     val noteText: String = "",
     val isRequired: Boolean = false,
-    val fileSizeBytes: Long = 0
+    val fileSizeBytes: Long = 0,
+    val updatedAt: String = "",
+    val isPublished: Boolean = true,
+    // AI PDF -> Markdown conversion pipeline metadata
+    val convertedMdPath: String = "",
+    val conversionStatus: String = "none", // none|queued|processing|needs_review|approved|failed
+    val conversionError: String = "",
+    val sourceMaterialId: String? = null
 )
 
 data class LessonProgress(

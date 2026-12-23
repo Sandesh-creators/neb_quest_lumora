@@ -1,25 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Lumora.Light" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="android:windowBackground">@color/bg_light</item>
-        <item name="colorPrimary">@color/accent_primary</item>
-        <item name="colorPrimaryDark">@color/accent_primary</item>
-        <item name="colorAccent">@color/accent_secondary</item>
+    <style name="Theme.Lumora.Base" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lumora_canvas</item>
+        <item name="android:colorBackground">@color/lumora_canvas</item>
+        <item name="android:textColorPrimary">@color/lumora_ink</item>
+        <item name="android:textColorSecondary">@color/lumora_ink_secondary</item>
+        <item name="android:textColorHint">@color/lumora_ink_secondary</item>
+        <item name="android:fontFamily">@font/lexend_regular</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowSharedElementsUseOverlay">false</item>
+        <item name="colorPrimary">@color/student_primary</item>
+        <item name="colorPrimaryDark">@color/lumora_canvas</item>
+        <item name="colorAccent">@color/student_accent</item>
+        <item name="colorControlNormal">@color/lumora_ink_secondary</item>
+        <item name="colorControlActivated">?attr/lumoraPrimary</item>
+        <item name="colorControlHighlight">@color/lumora_tonal</item>
+        <item name="colorOnPrimary">?attr/lumoraOnPrimary</item>
+        <item name="colorSurface">@color/lumora_card</item>
+        <item name="android:colorEdgeEffect">@color/lumora_hairline</item>
+
+        <item name="lumoraPrimary">@color/student_primary</item>
+        <item name="lumoraOnPrimary">@color/on_primary_role</item>
+        <item name="lumoraPrimaryContainer">@color/student_container</item>
+        <item name="lumoraOnPrimaryContainer">@color/student_on_container</item>
+        <item name="lumoraAccent">@color/student_accent</item>
+        <item name="lumoraCanvas">@color/lumora_canvas</item>
+        <item name="lumoraCard">@color/lumora_card</item>
+        <item name="lumoraTonal">@color/lumora_tonal</item>
+        <item name="lumoraHairline">@color/lumora_hairline</item>
+        <item name="lumoraInk">@color/lumora_ink</item>
+        <item name="lumoraInkSecondary">@color/lumora_ink_secondary</item>
+        <item name="lumoraRoleStyle">0</item>
     </style>
-    <style name="Theme.Lumora.Dark" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:windowBackground">@color/bg_light</item>
-        <item name="colorPrimary">@color/accent_primary</item>
-        <item name="colorPrimaryDark">@color/accent_primary</item>
-        <item name="colorAccent">@color/accent_secondary</item>
-    </style>
-    <style name="Theme.Lumora.Teacher" parent="Theme.Lumora.Light">
+
+    <style name="Theme.Lumora.Light" parent="Theme.Lumora.Base" />
+    <style name="Theme.Lumora.Student" parent="Theme.Lumora.Base" />
+    <style name="Theme.Lumora.Dark" parent="Theme.Lumora.Base" />
+
+    <!-- Focused Studio: crisp deep teal / emerald -->
+    <style name="Theme.Lumora.Teacher" parent="Theme.Lumora.Base">
         <item name="colorPrimary">@color/teacher_primary</item>
-        <item name="colorPrimaryDark">@color/teacher_primary</item>
         <item name="colorAccent">@color/teacher_accent</item>
+        <item name="lumoraPrimary">@color/teacher_primary</item>
+        <item name="lumoraOnPrimary">@color/teacher_on_primary</item>
+        <item name="lumoraPrimaryContainer">@color/teacher_container</item>
+        <item name="lumoraOnPrimaryContainer">@color/teacher_on_container</item>
+        <item name="lumoraAccent">@color/teacher_accent</item>
+        <item name="lumoraRoleStyle">1</item>
     </style>
-    <style name="Theme.Lumora.Supervisor" parent="Theme.Lumora.Light">
+
+    <!-- Command Console: refined slate + amber -->
+    <style name="Theme.Lumora.Supervisor" parent="Theme.Lumora.Base">
         <item name="colorPrimary">@color/supervisor_primary</item>
-        <item name="colorPrimaryDark">@color/supervisor_primary</item>
         <item name="colorAccent">@color/supervisor_accent</item>
+        <item name="lumoraPrimary">@color/supervisor_primary</item>
+        <item name="lumoraOnPrimary">@color/supervisor_on_primary</item>
+        <item name="lumoraPrimaryContainer">@color/supervisor_container</item>
+        <item name="lumoraOnPrimaryContainer">@color/supervisor_on_container</item>
+        <item name="lumoraAccent">@color/supervisor_accent</item>
+        <item name="lumoraRoleStyle">2</item>
+    </style>
+
+    <!-- Reusable widget styles -->
+    <style name="LumoraCard">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">@dimen/card_padding</item>
+        <item name="android:layout_marginBottom">@dimen/space_3</item>
+    </style>
+
+    <style name="LumoraPillButton.Primary" parent="">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textColor">?attr/lumoraOnPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="LumoraPillButton.Outline" parent="">
+        <item name="android:background">@drawable/btn_outline</item>
+        <item name="android:textColor">?attr/lumoraPrimary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="LumoraInput" parent="">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textColor">?attr/lumoraInk</item>
+        <item name="android:textColorHint">?attr/lumoraInkSecondary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/lexend_regular</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+
+    <style name="LumoraSectionLabel" parent="">
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/lumoraInkSecondary</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="LumoraText.Display" parent="TextAppearance.Lumora.Display" />
+    <style name="LumoraText.Headline" parent="TextAppearance.Lumora.Headline" />
+    <style name="LumoraText.Title" parent="TextAppearance.Lumora.Title" />
+    <style name="LumoraText.Body" parent="TextAppearance.Lumora.Body" />
+    <style name="LumoraText.Label" parent="TextAppearance.Lumora.Label" />
+    <style name="LumoraText.Caption" parent="TextAppearance.Lumora.Caption" />
+
+    <style name="ThemeOverlay.Lumora.HighContrast" parent="">
+        <item name="lumoraCanvas">@color/hc_canvas</item>
+        <item name="lumoraCard">@color/hc_card</item>
+        <item name="lumoraTonal">@color/hc_tonal</item>
+        <item name="lumoraHairline">@color/hc_hairline</item>
+        <item name="lumoraInk">@color/hc_ink</item>
+        <item name="lumoraInkSecondary">@color/hc_ink_secondary</item>
+        <item name="lumoraPrimary">@color/hc_primary</item>
+        <item name="lumoraOnPrimary">@color/hc_on_primary</item>
+        <item name="lumoraPrimaryContainer">@color/hc_primary_container</item>
+        <item name="lumoraOnPrimaryContainer">@color/hc_on_primary_container</item>
+        <item name="lumoraAccent">@color/hc_accent</item>
+        <item name="colorPrimary">@color/hc_primary</item>
+        <item name="colorAccent">@color/hc_accent</item>
+        <item name="colorOnPrimary">@color/hc_on_primary</item>
+        <item name="colorSurface">@color/hc_card</item>
+        <item name="android:colorBackground">@color/hc_canvas</item>
+        <item name="android:windowBackground">@color/hc_canvas</item>
+        <item name="android:textColorPrimary">@color/hc_ink</item>
+        <item name="android:textColorSecondary">@color/hc_ink_secondary</item>
+    </style>
+
+    <!-- Dialog themes: role-aware & high-contrast aware popups -->
+    <style name="ThemeOverlay.Lumora.Dialog" parent="Theme.AppCompat.Dialog">
+        <item name="android:background">?attr/lumoraCard</item>
+        <item name="android:textColorPrimary">?attr/lumoraInk</item>
+        <item name="android:textColorSecondary">?attr/lumoraInkSecondary</item>
+        <item name="android:textColor">?attr/lumoraInk</item>
+        <item name="colorPrimary">?attr/lumoraPrimary</item>
+        <item name="colorAccent">?attr/lumoraPrimary</item>
+        <item name="colorControlNormal">?attr/lumoraInkSecondary</item>
+        <item name="colorControlActivated">?attr/lumoraPrimary</item>
+    </style>
+
+    <style name="ThemeOverlay.Lumora.Dialog.HighContrast" parent="ThemeOverlay.Lumora.Dialog">
+        <item name="android:background">@drawable/bg_hc_card_light</item>
+        <item name="android:textColorPrimary">@color/hc_ink</item>
+        <item name="android:textColorSecondary">@color/hc_ink_secondary</item>
+        <item name="android:textColor">@color/hc_ink</item>
+        <item name="colorPrimary">@color/hc_primary</item>
+        <item name="colorAccent">@color/hc_accent</item>
+        <item name="colorControlNormal">@color/hc_ink_secondary</item>
+        <item name="colorControlActivated">@color/hc_primary</item>
     </style>
 </resources>

@@ -67,6 +67,14 @@ on conflict (id) do update
 The signup trigger creates a default `student` profile row for the new auth user; the statement
 above promotes that row to an approved supervisor. You can repeat this for additional supervisors.
 
+### Signup error: "Database error saving new user"
+
+Supabase returns this when the `auth.users` signup trigger (`public.handle_new_user()`) raises
+an exception. Run `supabase/fix_signup_trigger.sql` once in **SQL Editor** — it is idempotent,
+hardens the trigger (explicit `search_path`, safe subject lookup, saves `section`, explicit
+types), ensures the profile columns exist, and prints the active trigger for verification.
+Fresh projects using the updated `schema.sql` already contain this fix.
+
 ## 4. Configure the Android app
 
 1. Copy the template and fill in your project values:

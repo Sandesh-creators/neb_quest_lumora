@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lumora Design System role-aware attributes -->
+    <attr name="lumoraPrimary" format="color" />
+    <attr name="lumoraOnPrimary" format="color" />
+    <attr name="lumoraPrimaryContainer" format="color" />
+    <attr name="lumoraOnPrimaryContainer" format="color" />
+    <attr name="lumoraAccent" format="color" />
+    <attr name="lumoraCanvas" format="color" />
+    <attr name="lumoraCard" format="color" />
+    <attr name="lumoraTonal" format="color" />
+    <attr name="lumoraHairline" format="color" />
+    <attr name="lumoraInk" format="color" />
+    <attr name="lumoraInkSecondary" format="color" />
+
+    <!-- Role identity: 0 = Student (Calm Explorer), 1 = Teacher (Focused Studio), 2 = Supervisor (Command Console) -->
+    <attr name="lumoraRoleStyle" format="integer" />
+</resources>

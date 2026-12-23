@@ -47,10 +47,10 @@ object OfflineStore {
 
     // ---------------- subjects ----------------
     fun builtInSubjects(): List<Subject> = listOf(
-        Subject("local-physics", "physics", "Physics", "#8B5CF6", "Heat and Thermodynamics", true),
-        Subject("local-mathematics", "mathematics", "Mathematics", "#3B82F6", "Calculus", true),
-        Subject("local-chemistry", "chemistry", "Chemistry", "#EF4444", "Benzene Reactions", true),
-        Subject("local-biology", "biology", "Biology", "#10B981", "Cell", true)
+        Subject("local-physics", "physics", "Physics", "#7C3AED", "Heat and Thermodynamics", true),
+        Subject("local-mathematics", "mathematics", "Mathematics", "#2563EB", "Calculus", true),
+        Subject("local-chemistry", "chemistry", "Chemistry", "#DC2626", "Benzene Reactions", true),
+        Subject("local-biology", "biology", "Biology", "#059669", "Cell", true)
     )
 
     fun subjects(ctx: Context): List<Subject> {
@@ -253,7 +253,7 @@ object OfflineStore {
                 put("unlocked_quiz", unlockedQuiz)
                 put("updated_at", java.time.OffsetDateTime.now().toString())
             }
-            LocalCache.queueProgress(ctx, payload)
+            OfflineDbHelper.get(ctx).queueSync("progress", payload)
             SyncManager.syncAsync(ctx)
         }
     }
@@ -294,7 +294,7 @@ object OfflineStore {
                 put("total_questions", total)
                 put("answers", JSONArray())
             }
-            LocalCache.queueAttempt(ctx, payload)
+            OfflineDbHelper.get(ctx).queueSync("quiz_attempt", payload)
             SyncManager.syncAsync(ctx)
         }
     }
@@ -329,6 +329,7 @@ object OfflineStore {
         put("key_concepts", JSONArray(l.keyConcepts)); put("examples", JSONArray(l.examples))
         put("order_index", l.orderIndex); put("is_published", l.isPublished)
         put("estimated_minutes", l.estimatedMinutes); put("difficulty", l.difficulty)
+        put("updated_at", l.updatedAt)
     }
     private fun lessonFromJson(o: JSONObject): Lesson {
         fun arr(k: String): List<String> {
@@ -340,7 +341,7 @@ object OfflineStore {
             o.optString("summary", ""), o.optString("content_markdown", ""),
             arr("key_concepts"), arr("examples"), o.optInt("order_index", 0),
             o.optBoolean("is_published", true), o.optInt("estimated_minutes", 20),
-            o.optString("difficulty", "beginner")
+            o.optString("difficulty", "beginner"), o.optString("updated_at", "")
         )
     }
 
@@ -352,13 +353,56 @@ object OfflineStore {
         put("subject_id", m.subjectId); put("title", m.title); put("material_type", m.materialType)
         put("storage_path", m.storagePath); put("external_url", m.externalUrl); put("note_text", m.noteText)
         put("is_required", m.isRequired); put("file_size_bytes", m.fileSizeBytes)
+        put("updated_at", m.updatedAt); put("is_published", m.isPublished)
+        put("converted_md_path", m.convertedMdPath)
+        put("conversion_status", m.conversionStatus); put("conversion_error", m.conversionError)
+        if (m.sourceMaterialId != null) put("source_material_id", m.sourceMaterialId) else put("source_material_id", JSONObject.NULL)
     }
     private fun materialFromJson(o: JSONObject) = StudyMaterial(
-        o.optString("id"), o.optString("lesson_id", null), o.optString("subject_id"),
-        o.optString("title"), o.optString("material_type", "note"),
-        o.optString("storage_path", ""), o.optString("external_url", ""),
-        o.optString("note_text", ""), o.optBoolean("is_required", false), o.optLong("file_size_bytes", 0)
+        id = o.optString("id"),
+        lessonId = o.optString("lesson_id", null),
+        subjectId = o.optString("subject_id"),
+        title = o.optString("title"),
+        materialType = o.optString("material_type", "note"),
+        storagePath = o.optString("storage_path", ""),
+        externalUrl = o.optString("external_url", ""),
+        noteText = o.optString("note_text", ""),
+        isRequired = o.optBoolean("is_required", false),
+        fileSizeBytes = o.optLong("file_size_bytes", 0),
+        updatedAt = o.optString("updated_at", ""),
+        isPublished = o.optBoolean("is_published", true),
+        convertedMdPath = o.optString("converted_md_path", ""),
+        conversionStatus = o.optString("conversion_status", "none").ifBlank { "none" },
+        conversionError = o.optString("conversion_error", ""),
+        sourceMaterialId = o.optString("source_material_id", "").takeIf { it.isNotBlank() }
     )
+
+    fun questionsToJsonString(list: List<QuestionItem>): String {
+        val arr = JSONArray()
+        list.forEach { q ->
+            arr.put(JSONObject().apply {
+                put("id", q.id); put("subject", q.subject); put("badge", q.badge); put("mode", q.mode)
+                put("prompt", q.prompt); put("formula", q.formula ?: ""); put("hint", q.hint ?: "")
+                if (!q.visualType.isNullOrBlank()) put("visualType", q.visualType)
+                put("steps", JSONArray().apply {
+                    q.steps.forEach { st -> put(JSONObject().put("title", st.title).put("detail", st.detail)) }
+                })
+                put("options", JSONArray().apply {
+                    q.options.forEach { o -> put(JSONObject().put("label", o.label).put("correct", o.correct).put("rationale", o.rationale)) }
+                })
+            })
+        }
+        return arr.toString()
+    }
+
+    /** Best available quiz JSON for offline caching (remote cache -> assets fallback). */
+    fun quizJsonForSubject(ctx: Context, subject: Subject): String {
+        val qs = questions(ctx, subject)
+        if (qs.isNotEmpty()) return questionsToJsonString(qs)
+        return try {
+            ctx.assets.open("questions.json").bufferedReader().use { it.readText() }
+        } catch (_: Exception) { "[]" }
+    }
 
     private fun remoteQuestionsToLocalJson(remotes: List<QuestionItemRemote>, subject: Subject): JSONArray {
         val slug = when (subject.slug.lowercase()) {

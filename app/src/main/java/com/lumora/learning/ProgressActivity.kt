@@ -1,17 +1,22 @@
 package com.lumora.learning
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import com.lumora.learning.common.BaseActivity
 import com.lumora.learning.common.LumoraApp
+import com.lumora.learning.common.LumoraMotion
+import com.lumora.learning.common.RingView
 import com.lumora.learning.common.UiKit
 import com.lumora.learning.data.cache.LocalCache
 import com.lumora.learning.data.cache.OfflineStore
@@ -27,6 +32,10 @@ import java.util.Locale
 class ProgressActivity : BaseActivity() {
 
     private lateinit var tts: SpeechHelper
+    private var lastStreak = 0
+    private var lastPoints = 0
+    private var lastLessons = 0
+    private var lastOverall = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,12 +44,14 @@ class ProgressActivity : BaseActivity() {
         applyAccessibility()
         bindSettings()
         bindNav()
+        highlightNav()
     }
 
     override fun onResume() {
         super.onResume()
         renderStats()
         refreshQuickSettings()
+        highlightNav()
     }
 
     private fun bindSettings() {
@@ -67,7 +78,7 @@ class ProgressActivity : BaseActivity() {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
         findViewById<Button>(R.id.btn_signout).setOnClickListener {
-            AlertDialog.Builder(this)
+            styledDialog()
                 .setTitle("Sign out")
                 .setMessage("Sign out of Lumora?")
                 .setPositiveButton("Sign out") { _, _ ->
@@ -104,6 +115,28 @@ class ProgressActivity : BaseActivity() {
         }
     }
 
+    /** Highlight the Progress tab on the student dock. */
+    private fun highlightNav() {
+        val tv = android.util.TypedValue()
+        theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, tv, true)
+        val activeInk = UiKit.onPrimaryContainer(this)
+        val inactiveInk = UiKit.inkSecondary(this)
+        val items = listOf(
+            Pair(R.id.nav_home, R.id.nav_home_icon),
+            Pair(R.id.nav_subjects, R.id.nav_subjects_icon),
+            Pair(R.id.nav_lessons, R.id.nav_lessons_icon),
+            Pair(R.id.nav_games, R.id.nav_games_icon),
+            Pair(R.id.nav_progress, R.id.nav_progress_icon)
+        )
+        items.forEach { (id, iconId) ->
+            val v = findViewById<View>(id) ?: return@forEach
+            val active = id == R.id.nav_progress
+            if (active) v.setBackgroundResource(R.drawable.bg_student_nav_active)
+            else if (tv.resourceId != 0) v.setBackgroundResource(tv.resourceId) else v.background = null
+            findViewById<ImageView>(iconId)?.imageTintList = ColorStateList.valueOf(if (active) activeInk else inactiveInk)
+        }
+    }
+
     private fun refreshQuickSettings() {
         findViewById<CheckBox>(R.id.cb_tts_quick).isChecked = PreferencesManager.isTtsEnabled()
         findViewById<Button>(R.id.btn_theme_quick).text = if (PreferencesManager.isDarkMode()) "Theme: Dark" else "Theme: Light"
@@ -126,9 +159,25 @@ class ProgressActivity : BaseActivity() {
         val lessonsDone = doneIds.size
         val points = attempts.sumOf { it.score * 10 } + progress.values.count { it.readCompleted } * 20 + progress.values.count { it.unlockedQuiz } * 30
         val streak = computeStreak(attempts.map { it.timestamp })
-        findViewById<TextView>(R.id.tv_overall_streak).text = streak.toString()
-        findViewById<TextView>(R.id.tv_overall_points).text = points.toString()
-        findViewById<TextView>(R.id.tv_overall_lessons).text = lessonsDone.toString()
+        LumoraMotion.countUp(findViewById(R.id.tv_overall_streak), lastStreak, streak)
+        LumoraMotion.countUp(findViewById(R.id.tv_overall_points), lastPoints, points)
+        LumoraMotion.countUp(findViewById(R.id.tv_overall_lessons), lastLessons, lessonsDone)
+        lastStreak = streak; lastPoints = points; lastLessons = lessonsDone
+
+        // Overall mastery ring
+        val totalQ = attempts.sumOf { it.total }
+        val totalScore = attempts.sumOf { it.score }
+        val overallPct = if (totalQ > 0) totalScore * 100 / totalQ else 0
+        val ring = findViewById<RingView>(R.id.ring_overall)
+        ring.setRingColors(UiKit.tonal(this), if (overallPct >= 80) UiKit.success(this) else UiKit.primary(this))
+        ring.setProgress(overallPct.toFloat(), animated = lastOverall >= 0 && lastOverall != overallPct)
+        lastOverall = overallPct
+        findViewById<TextView>(R.id.tv_ring_percent).text = "$overallPct%"
+        findViewById<TextView>(R.id.tv_overall_mastery_sub).text = if (attempts.isEmpty()) {
+            "Complete lessons and quizzes to grow your mastery."
+        } else {
+            "${attempts.size} quiz attempt(s) · ${totalScore}/$totalQ correct overall"
+        }
 
         renderAttempts(attempts)
         renderAchievements(progress, attempts, streak)
@@ -149,23 +198,50 @@ class ProgressActivity : BaseActivity() {
             container.addView(UiKit.emptyText(this, "No subjects available yet."))
             return
         }
-        subjects.forEach { s ->
+        subjects.forEachIndexed { index, s ->
             val matching = attempts.filter {
                 it.subjectId == s.id || it.subjectId.equals(s.slug, true) || it.subjectId.equals(s.name, true)
             }
             val totalQ = matching.sumOf { it.total }
             val totalScore = matching.sumOf { it.score }
             val mastery = if (totalQ > 0) totalScore * 100 / totalQ else 0
+            val subjectColor = UiKit.subjectColor(this, s.name)
+            val subjectTint = UiKit.subjectTint(this, s.name)
             val card = UiKit.card(this)
-            card.addView(UiKit.text(this, "${s.name} — $mastery%", 15f, true, resources.getColor(R.color.text_primary_light, theme)))
-            val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-                max = 100; progress = mastery
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiKit.dp(this@ProgressActivity, 10)).apply { topMargin = UiKit.dp(this@ProgressActivity, 6) }
+            val top = UiKit.row(this)
+            val iconWrap = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = UiKit.dp(this@ProgressActivity, 10).toFloat()
+                    setColor(subjectTint)
+                }
+                layoutParams = LinearLayout.LayoutParams(UiKit.dp(this@ProgressActivity, 36), UiKit.dp(this@ProgressActivity, 36))
+            }
+            val iv = UiKit.icon(this, UiKit.subjectIcon(s.name), 20, subjectColor)
+            iconWrap.addView(iv)
+            top.addView(iconWrap)
+            val title = UiKit.text(this, s.name, 16f, true, UiKit.ink(this)).apply {
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = UiKit.dp(this@ProgressActivity, 10) }
+            }
+            top.addView(title)
+            top.addView(UiKit.chip(this, "$mastery%", subjectTint, subjectColor))
+            card.addView(top)
+
+            val bar = UiKit.progressBar(this, 100, 0, subjectColor)
+            bar.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiKit.dp(this@ProgressActivity, 10)).apply {
+                topMargin = UiKit.dp(this@ProgressActivity, 12)
             }
             card.addView(bar)
+            LumoraMotion.animateProgress(bar, mastery)
+
             val detail = if (matching.isEmpty()) "No quiz attempts yet" else "${matching.size} attempt(s) · $totalScore/$totalQ correct"
-            card.addView(UiKit.text(this, detail, 11f, false, resources.getColor(R.color.text_secondary_light, theme)))
+            card.addView(UiKit.text(this, detail, 12f, false, UiKit.inkSecondary(this)).apply {
+                setPadding(0, UiKit.dp(this@ProgressActivity, 8), 0, 0)
+            })
             container.addView(card)
+            LumoraMotion.entranceView(card, index)
         }
     }
 
@@ -173,20 +249,34 @@ class ProgressActivity : BaseActivity() {
         val container = findViewById<LinearLayout>(R.id.container_attempts)
         container.removeAllViews()
         if (attempts.isEmpty()) {
-            container.addView(UiKit.emptyText(this, "No quiz attempts yet. Unlock a Knowledge Check from a subject hub to begin."))
+            container.addView(UiKit.emptyState(this, R.drawable.ic_quiz, "No quiz attempts yet", "Unlock a Knowledge Check from a subject hub to begin."))
             return
         }
         val fmt = SimpleDateFormat("MMM d, HH:mm", Locale.US)
         val subjectNames = OfflineStore.builtInSubjects().associateBy({ it.id }, { it.name }) +
                 OfflineStore.builtInSubjects().associateBy({ it.slug }, { it.name }) +
                 OfflineStore.builtInSubjects().associateBy({ it.name.lowercase() }, { it.name })
-        attempts.take(10).forEach { a ->
+        attempts.take(10).forEachIndexed { index, a ->
             val card = UiKit.card(this)
+            val row = UiKit.row(this)
             val name = subjectNames[a.subjectId] ?: a.subjectId.replaceFirstChar { it.uppercase() }
             val pct = if (a.total > 0) a.score * 100 / a.total else 0
-            card.addView(UiKit.text(this, "$name · ${a.score}/${a.total} ($pct%)", 14f, true, resources.getColor(R.color.text_primary_light, theme)))
-            card.addView(UiKit.text(this, fmt.format(Date(a.timestamp)), 11f, false, resources.getColor(R.color.text_secondary_light, theme)))
+            row.addView(UiKit.icon(this, R.drawable.ic_quiz, 20, UiKit.subjectColor(this, name)))
+            val col = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = UiKit.dp(this@ProgressActivity, 10) }
+            }
+            col.addView(UiKit.text(this, "$name · ${a.score}/${a.total}", 14f, true, UiKit.ink(this)))
+            col.addView(UiKit.text(this, fmt.format(Date(a.timestamp)), 12f, false, UiKit.inkSecondary(this)))
+            row.addView(col)
+            row.addView(UiKit.chip(
+                this, "$pct%",
+                if (pct >= 80) ContextCompat.getColor(this, R.color.success_container) else UiKit.tonal(this),
+                if (pct >= 80) UiKit.success(this) else UiKit.inkSecondary(this)
+            ))
+            card.addView(row)
             container.addView(card)
+            LumoraMotion.entranceView(card, index)
         }
     }
 
@@ -205,14 +295,40 @@ class ProgressActivity : BaseActivity() {
             "Consistent Learner (3-day streak)" to (streak >= 3),
             "Subject Explorer (2+ subjects)" to (attempts.map { it.subjectId }.distinct().size >= 2)
         )
-        achievements.forEach { (name, unlocked) ->
+        achievements.forEachIndexed { index, (name, unlocked) ->
             val card = UiKit.card(this, LinearLayout.HORIZONTAL)
-            val icon = TextView(this).apply { text = if (unlocked) "🏆" else "🔒"; textSize = 20f }
-            card.addView(icon)
-            val label = UiKit.text(this, name, 14f, unlocked, resources.getColor(if (unlocked) R.color.accent_success else R.color.text_secondary_light, theme))
-            label.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = UiKit.dp(this@ProgressActivity, 10) }
+            card.gravity = Gravity.CENTER_VERTICAL
+            val badge = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = UiKit.dp(this@ProgressActivity, 12).toFloat()
+                    setColor(if (unlocked) UiKit.primaryContainer(this@ProgressActivity) else UiKit.tonal(this@ProgressActivity))
+                }
+                layoutParams = LinearLayout.LayoutParams(UiKit.dp(this@ProgressActivity, 40), UiKit.dp(this@ProgressActivity, 40))
+            }
+            badge.addView(UiKit.icon(
+                this,
+                if (unlocked) R.drawable.ic_award else R.drawable.ic_lock,
+                22,
+                if (unlocked) UiKit.primary(this) else UiKit.inkSecondary(this)
+            ))
+            card.addView(badge)
+            val label = UiKit.text(this, name, 14f, unlocked, if (unlocked) UiKit.ink(this) else UiKit.inkSecondary(this)).apply {
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = UiKit.dp(this@ProgressActivity, 12) }
+            }
             card.addView(label)
+            card.addView(UiKit.chip(
+                this,
+                if (unlocked) "Unlocked" else "Locked",
+                if (unlocked) ContextCompat.getColor(this, R.color.success_container) else UiKit.tonal(this),
+                if (unlocked) UiKit.success(this) else UiKit.inkSecondary(this)
+            ))
             container.addView(card)
+            LumoraMotion.entranceView(card, index)
+            if (unlocked && !isReducedMotion()) {
+                card.postDelayed({ LumoraMotion.pop(badge, 1.12f) }, 320L + index * 60L)
+            }
         }
     }
 

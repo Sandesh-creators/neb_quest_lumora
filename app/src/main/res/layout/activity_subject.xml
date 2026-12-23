@@ -52,7 +52,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Select a lesson to begin"
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
@@ -70,14 +70,14 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="18dp"
-                    android:background="@color/card_bg_light"
+                    android:background="?attr/lumoraCard"
                     android:layout_marginBottom="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="1."
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -100,7 +100,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="15 minutes • Beginner"
-                            android:textColor="@color/text_secondary_light"
+                            android:textColor="?attr/lumoraInkSecondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -108,7 +108,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="▶"
-                        android:textColor="@color/accent_secondary"
+                        android:textColor="?attr/lumoraPrimary"
                         android:textSize="18sp" />
                 </LinearLayout>
 
@@ -118,14 +118,14 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="18dp"
-                    android:background="@color/card_bg_light"
+                    android:background="?attr/lumoraCard"
                     android:layout_marginBottom="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="2."
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -148,7 +148,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="20 minutes • Intermediate"
-                            android:textColor="@color/text_secondary_light"
+                            android:textColor="?attr/lumoraInkSecondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -156,7 +156,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="▶"
-                        android:textColor="@color/accent_secondary"
+                        android:textColor="?attr/lumoraPrimary"
                         android:textSize="18sp" />
                 </LinearLayout>
 
@@ -166,14 +166,14 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="18dp"
-                    android:background="@color/card_bg_light"
+                    android:background="?attr/lumoraCard"
                     android:layout_marginBottom="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="3."
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -196,7 +196,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="25 minutes • Advanced"
-                            android:textColor="@color/text_secondary_light"
+                            android:textColor="?attr/lumoraInkSecondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 

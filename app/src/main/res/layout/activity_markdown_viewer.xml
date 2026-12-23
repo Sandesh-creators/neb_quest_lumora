@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/md_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/lumoraCanvas">
+
+    <LinearLayout
+        android:id="@+id/md_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/btn_md_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            app:tint="?attr/lumoraInk" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_md_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/lexend_bold"
+                android:maxLines="1"
+                android:text="Lesson Notes"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="19sp" />
+
+            <TextView
+                android:id="@+id/tv_md_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/lexend_regular"
+                android:maxLines="1"
+                android:text="Read-only · Markdown"
+                android:textColor="?attr/lumoraInkSecondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_md_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_download_pill"
+            android:fontFamily="@font/lexend_semibold"
+            android:paddingStart="10dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="5dp"
+            android:text="Read only"
+            android:textColor="?attr/lumoraInkSecondary"
+            android:textSize="11sp" />
+
+        <ImageView
+            android:id="@+id/btn_md_reader_settings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Reader appearance settings"
+            android:padding="12dp"
+            android:src="@drawable/ic_eye"
+            app:tint="?attr/lumoraInk" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/md_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/md_bottom_wrap"
+        android:layout_below="@+id/md_header"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
+
+            <LinearLayout
+                android:id="@+id/container_markdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/md_offline_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_tonal"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/iv_md_offline"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="Available offline"
+                    android:src="@drawable/ic_cloud_done"
+                    app:tint="?attr/lumoraPrimary" />
+
+                <TextView
+                    android:id="@+id/tv_md_offline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/lexend_regular"
+                    android:text="Saved offline on this device"
+                    android:textColor="?attr/lumoraInkSecondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/md_bottom_wrap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:id="@+id/md_tts_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_download_pill"
+            android:elevation="3dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/btn_md_tts_play"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Read aloud"
+                android:padding="12dp"
+                android:src="@drawable/ic_play"
+                app:tint="?attr/lumoraPrimary" />
+
+            <TextView
+                android:id="@+id/tv_md_tts_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lexend_medium"
+                android:text="Read aloud"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="12sp" />
+
+            <ImageButton
+                android:id="@+id/btn_md_tts_stop"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Stop reading aloud"
+                android:padding="12dp"
+                android:src="@drawable/ic_stop"
+                app:tint="?attr/lumoraInkSecondary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:elevation="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_md_gate_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lexend_semibold"
+                    android:text="Reading progress"
+                    android:textColor="?attr/lumoraInk"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tv_md_gate_sub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:fontFamily="@font/lexend_regular"
+                    android:text="Mark as read to unlock your Knowledge Check"
+                    android:textColor="?attr/lumoraInkSecondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_md_mark_read"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_primary"
+                android:fontFamily="@font/lexend_semibold"
+                android:minHeight="48dp"
+                android:minWidth="132dp"
+                android:stateListAnimator="@null"
+                android:text="Mark as read"
+                android:textAllCaps="false"
+                android:textColor="?attr/lumoraOnPrimary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Reader appearance overlay sheet -->
+    <FrameLayout
+        android:id="@+id/md_sheet_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/md_sheet_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#99060A12" />
+
+        <LinearLayout
+            android:id="@+id/md_sheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_bottom_sheet"
+            android:elevation="12dp"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_download_pill" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/lexend_bold"
+                    android:text="Reading appearance"
+                    android:textColor="?attr/lumoraInk"
+                    android:textSize="18sp" />
+
+                <Button
+                    android:id="@+id/btn_md_reset_style"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/btn_outline"
+                    android:fontFamily="@font/lexend_semibold"
+                    android:minHeight="48dp"
+                    android:stateListAnimator="@null"
+                    android:text="Reset"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/lumoraPrimary"
+                    android:textSize="12sp" />
+
+                <ImageView
+                    android:id="@+id/btn_md_sheet_close"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Close reader settings"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_close"
+                    app:tint="?attr/lumoraInk" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/lexend_medium"
+                        android:text="Font family"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_font_lexend"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_selected"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:minHeight="48dp"
+                            android:stateListAnimator="@null"
+                            android:text="Lexend"
+                            android:textAllCaps="false"
+                            android:textColor="?attr/lumoraOnPrimary"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btn_font_dyslexic"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_unselected"
+                            android:fontFamily="@font/opendyslexic_bold"
+                            android:minHeight="48dp"
+                            android:stateListAnimator="@null"
+                            android:text="OpenDyslexic"
+                            android:textAllCaps="false"
+                            android:textColor="?attr/lumoraInk"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_reader_size_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/lexend_medium"
+                        android:text="Text size · 100%"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <SeekBar
+                        android:id="@+id/seek_reader_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:max="20"
+                        android:progressTint="?attr/lumoraPrimary"
+                        android:thumbTint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:id="@+id/tv_reader_line_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_medium"
+                        android:text="Line spacing · 1.35×"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <SeekBar
+                        android:id="@+id/seek_reader_line"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:max="20"
+                        android:progressTint="?attr/lumoraPrimary"
+                        android:thumbTint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:id="@+id/tv_reader_letter_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_medium"
+                        android:text="Letter spacing · 0.00 em"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <SeekBar
+                        android:id="@+id/seek_reader_letter"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:max="20"
+                        android:progressTint="?attr/lumoraPrimary"
+                        android:thumbTint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/lexend_medium"
+                        android:text="Reading tint"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_tint_light"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_selected"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:minHeight="48dp"
+                            android:stateListAnimator="@null"
+                            android:text="Light"
+                            android:textAllCaps="false"
+                            android:textColor="?attr/lumoraOnPrimary"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_tint_sepia"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_unselected"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:minHeight="48dp"
+                            android:stateListAnimator="@null"
+                            android:text="Sepia"
+                            android:textAllCaps="false"
+                            android:textColor="?attr/lumoraInk"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_tint_dark"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_unselected"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:minHeight="48dp"
+                            android:stateListAnimator="@null"
+                            android:text="Dark"
+                            android:textAllCaps="false"
+                            android:textColor="?attr/lumoraInk"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_tint_hc"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_unselected"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:minHeight="48dp"
+                            android:stateListAnimator="@null"
+                            android:text="High contrast"
+                            android:textAllCaps="false"
+                            android:textColor="?attr/lumoraInk"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/lexend_semibold"
+                                android:text="Read aloud (Text-to-Speech)"
+                                android:textColor="?attr/lumoraInk"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/lexend_regular"
+                                android:text="Marks the current section as it reads"
+                                android:textColor="?attr/lumoraInkSecondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switch_reader_tts"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:contentDescription="Enable read aloud"
+                            app:thumbTint="?attr/lumoraPrimary"
+                            app:trackTint="?attr/lumoraTonal" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+</RelativeLayout>

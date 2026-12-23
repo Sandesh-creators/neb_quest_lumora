@@ -1,24 +1,25 @@
 package com.lumora.learning.common
 
 import android.graphics.Color
-import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.CompoundButton
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.lumora.learning.PreferencesManager
 import com.lumora.learning.R
 import com.lumora.learning.data.cache.SyncManager
 import java.util.concurrent.Executors
 
 /**
- * Base activity that applies persisted accessibility settings on every screen:
- * - font scale, line spacing, letter spacing
- * - high contrast (strong backgrounds + pure text colors + bold)
- * - reduced motion (no window/transition animations)
+ * Base activity with edge-to-edge insets, persisted accessibility styling,
+ * reduced-motion window gating, and theme cross-fade.
  */
 open class BaseActivity : AppCompatActivity() {
 
@@ -42,17 +43,61 @@ open class BaseActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         PreferencesManager.init(this)
         LumoraApp.applySavedTheme()
+        if (PreferencesManager.isHighContrast()) {
+            theme.applyStyle(R.style.ThemeOverlay_Lumora_HighContrast, true)
+        }
         super.onCreate(savedInstanceState)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        updateSystemBars()
         if (PreferencesManager.isReducedMotion()) {
             window.setWindowAnimations(0)
             overridePendingTransition(0, 0)
         }
     }
 
-    override fun setContentView(view: View?) {
-        super.setContentView(view)
-        // Apply accessibility on next frame once layout is inflated
-        window.decorView.post { applyAccessibility() }
+    override fun onContentChanged() {
+        super.onContentChanged()
+        setupEdgeToEdge()
+        window.decorView.post {
+            if (isFinishing || isDestroyed) return@post
+            applyAccessibility()
+            updateSystemBars()
+            val content = findViewById<ViewGroup>(android.R.id.content)?.getChildAt(0)
+            if (content != null) LumoraMotion.themeFade(content)
+        }
+    }
+
+    private fun setupEdgeToEdge() {
+        val content = findViewById<ViewGroup>(android.R.id.content) ?: return
+        val root = content.getChildAt(0) ?: return
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val orig = (v.getTag(R.id.tag_loop_anim) as? IntArray)
+                ?: intArrayOf(v.paddingLeft, v.paddingTop, v.paddingRight, v.paddingBottom).also {
+                    v.setTag(R.id.tag_loop_anim, it)
+                }
+            v.setPadding(
+                orig[0] + bars.left,
+                orig[1] + bars.top,
+                orig[2] + bars.right,
+                orig[3] + maxOf(bars.bottom, ime.bottom)
+            )
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
+    }
+
+    private fun updateSystemBars() {
+        try {
+            val controller = WindowInsetsControllerCompat(window, window.decorView)
+            val light = !PreferencesManager.isDarkMode() && !PreferencesManager.isHighContrast()
+            controller.isAppearanceLightStatusBars = light
+            controller.isAppearanceLightNavigationBars = light
+        } catch (_: Exception) {}
     }
 
     override fun onResume() {
@@ -80,66 +125,22 @@ open class BaseActivity : AppCompatActivity() {
         applyAccessibility()
     }
 
-    protected fun applyAccessibility(root: View? = findViewById(android.R.id.content)) {
-        val scale = PreferencesManager.getFontScale()
-        val line = PreferencesManager.getLineSpacing()
-        val letter = PreferencesManager.getLetterSpacing()
-        val hc = PreferencesManager.isHighContrast()
-        val dark = PreferencesManager.isDarkMode()
-        if (hc && root != null) {
-            val bg = if (dark) Color.BLACK else Color.WHITE
-            window.decorView.setBackgroundColor(bg)
-            if (root is ViewGroup) {
-                root.setBackgroundColor(bg)
-                // Activity XML roots often carry ?android:windowBackground; override them too
-                for (i in 0 until root.childCount) {
-                    root.getChildAt(i)?.setBackgroundColor(bg)
-                }
-            }
-        }
-        if (root is ViewGroup) {
-            if (hc) {
-                // Skip the activity's XML root itself so only inner cards/containers get the contrast border
-                for (i in 0 until root.childCount) {
-                    val child = root.getChildAt(i)
-                    if (child is ViewGroup) applyToGroup(child, scale, line, letter, true, dark)
-                }
-            } else {
-                applyToGroup(root, scale, line, letter, false, dark)
-            }
-        }
+    protected fun applyAccessibility(root: View? = null) {
+        AccessibilityStyler.apply(this)
     }
 
-    private fun applyToGroup(vg: ViewGroup, scale: Float, line: Float, letter: Float, hc: Boolean, dark: Boolean) {
-        for (i in 0 until vg.childCount) {
-            val v = vg.getChildAt(i)
-            if (v is TextView) {
-                val key = R.id.tag_base_text_size
-                val baseSize = (v.getTag(key) as? Float) ?: run {
-                    val s = v.textSize / resources.displayMetrics.scaledDensity
-                    v.setTag(key, s)
-                    s
-                }
-                v.textSize = baseSize * scale
-                v.setLineSpacing(0f, line)
-                v.letterSpacing = letter
-                if (hc) {
-                    v.alpha = 1f
-                    v.setTypeface(null, Typeface.BOLD)
-                    if (v is Button && v !is CompoundButton) {
-                        // High contrast buttons: solid inverted fill with strong text
-                        v.setBackgroundResource(if (dark) R.drawable.bg_hc_button_dark else R.drawable.bg_hc_button_light)
-                        v.setTextColor(if (dark) Color.BLACK else Color.WHITE)
-                    } else {
-                        v.setTextColor(if (dark) Color.WHITE else Color.BLACK)
-                    }
-                }
-            } else if (v is ViewGroup) {
-                if (hc && v.background != null) {
-                    v.setBackgroundResource(if (dark) R.drawable.bg_hc_card_dark else R.drawable.bg_hc_card_light)
-                }
-                applyToGroup(v, scale, line, letter, hc, dark)
-            }
+    /** Apply accessibility styling immediately to a newly-inflated subtree. */
+    protected fun styleNewView(view: View) {
+        AccessibilityStyler.applyToView(this, view)
+    }
+
+    /** Returns an AlertDialog.Builder styled with the Lumora dialog theme (fixes white/blank popups). */
+    protected fun styledDialog(): AlertDialog.Builder {
+        val themeId = if (PreferencesManager.isHighContrast()) {
+            R.style.ThemeOverlay_Lumora_Dialog_HighContrast
+        } else {
+            R.style.ThemeOverlay_Lumora_Dialog
         }
+        return AlertDialog.Builder(this, themeId)
     }
 }

@@ -1,367 +1,656 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_auth"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/android:windowBackground">
+    android:background="?attr/lumoraCanvas">
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_auth"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         android:fillViewport="true"
         android:scrollbars="none">
 
         <LinearLayout
+            android:id="@+id/auth_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
 
-            <!-- Brand header -->
-            <LinearLayout
+            <!-- Brand mark with breathing ambient glow (icon stays untinted) -->
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="20dp">
+                android:layout_height="132dp"
+                android:layout_marginBottom="4dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <View
+                    android:id="@+id/view_glow"
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:layout_gravity="center"
+                    android:alpha="0.55" />
 
                 <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:src="@drawable/ic_lightbulb"
-                    android:contentDescription="@string/app_name" />
+                    android:id="@+id/iv_brand_mark"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_lightbulb" />
+            </FrameLayout>
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/app_name"
-                        android:textColor="?attr/colorPrimary"
-                        android:textSize="26sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/brand_subtitle"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Role selector -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sign in as"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="6dp" />
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="@font/lexend_bold"
+                android:text="@string/app_name"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="30sp" />
 
-            <Spinner
-                android:id="@+id/spinner_role"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="24dp"
+                android:fontFamily="@font/lexend_regular"
+                android:gravity="center"
+                android:text="@string/brand_subtitle"
+                android:textColor="?attr/lumoraInkSecondary"
+                android:textSize="14sp" />
+
+            <!-- Role cards -->
+            <TextView
+                style="@style/LumoraSectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="CHOOSE YOUR WORKSPACE" />
+
+            <LinearLayout
+                android:id="@+id/role_row"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="@drawable/btn_outline"
-                android:paddingHorizontal="12dp"
-                android:layout_marginBottom="16dp" />
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
 
-            <!-- Status panel (pending/rejected teacher) -->
+                <LinearLayout
+                    android:id="@+id/role_student"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="104dp"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:id="@+id/iv_role_student"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_school" />
+
+                    <TextView
+                        android:id="@+id/tv_role_student"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Student"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:gravity="center"
+                        android:text="Learn &amp; explore"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/role_teacher"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="104dp"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:id="@+id/iv_role_teacher"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_teacher" />
+
+                    <TextView
+                        android:id="@+id/tv_role_teacher"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Teacher"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:gravity="center"
+                        android:text="Create &amp; publish"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/role_supervisor"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="104dp"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:id="@+id/iv_role_supervisor"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_shield" />
+
+                    <TextView
+                        android:id="@+id/tv_role_supervisor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Supervisor"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:gravity="center"
+                        android:text="Oversee &amp; approve"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Status panel (pending/rejected teacher, account check) -->
             <LinearLayout
                 android:id="@+id/panel_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:padding="16dp"
-                android:background="@color/card_bg_light"
-                android:visibility="gone"
-                android:layout_marginBottom="16dp">
+                android:padding="18dp"
+                android:visibility="gone">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Application Status"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_shield"
+                        app:tint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:id="@+id/tv_status_heading"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Application Status"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="17sp" />
+
+                    <ImageView
+                        android:id="@+id/btn_refresh_status"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Refresh status"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_refresh"
+                        app:tint="?attr/lumoraPrimary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/container_stepper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+
+                <LinearLayout
+                    android:id="@+id/container_requested_subjects"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical" />
 
                 <TextView
                     android:id="@+id/tv_status"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_secondary_light"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"
-                    android:lineSpacingExtra="4sp" />
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/lexend_regular"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="?attr/lumoraInkSecondary"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/btn_signout_status"
+                    style="@style/LumoraPillButton.Primary"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Sign Out"
-                    android:textColor="@android:color/white"
-                    android:background="@drawable/btn_primary"
                     android:visibility="gone" />
             </LinearLayout>
 
-            <!-- Student form -->
+            <!-- Forms expand/collapse via TransitionManager -->
             <LinearLayout
-                android:id="@+id/form_student"
+                android:id="@+id/container_forms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:background="@color/card_bg_light"
-                android:layout_marginBottom="16dp">
+                android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Student Workspace"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <EditText
-                    android:id="@+id/et_student_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Full name (for sign up)"
-                    android:inputType="textPersonName"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <EditText
-                    android:id="@+id/et_student_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Email"
-                    android:inputType="textEmailAddress"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <EditText
-                    android:id="@+id/et_student_password"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Password"
-                    android:inputType="textPassword"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <EditText
-                    android:id="@+id/et_student_grade"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Grade (e.g., 11)"
-                    android:inputType="text"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <EditText
-                    android:id="@+id/et_student_section"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Section (e.g., A)"
-                    android:inputType="text"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <Button
-                    android:id="@+id/btn_student_login"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Student Login"
-                    android:textColor="@android:color/white"
-                    android:background="@drawable/btn_primary"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btn_student_signup"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Create Student Account"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline" />
-            </LinearLayout>
-
-            <!-- Teacher form -->
-            <LinearLayout
-                android:id="@+id/form_teacher"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:background="@color/card_bg_light"
-                android:visibility="gone"
-                android:layout_marginBottom="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Teacher Workspace"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <EditText
-                    android:id="@+id/et_teacher_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Full name (for application)"
-                    android:inputType="textPersonName"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <EditText
-                    android:id="@+id/et_teacher_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Email"
-                    android:inputType="textEmailAddress"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <EditText
-                    android:id="@+id/et_teacher_password"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Password"
-                    android:inputType="textPassword"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <EditText
-                    android:id="@+id/et_teacher_quals"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Qualifications / notes (for application)"
-                    android:inputType="textMultiLine"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Subjects you can teach (application)"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="8dp" />
-
+                <!-- Student form -->
                 <LinearLayout
-                    android:id="@+id/container_subject_choices"
+                    android:id="@+id/form_student"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical" />
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-                <Button
-                    android:id="@+id/btn_teacher_login"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_school"
+                            app:tint="?attr/lumoraPrimary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:text="Student Workspace"
+                            android:textColor="?attr/lumoraInk"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="14dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Sign in, or create an account with your name and class details."
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        style="@style/LumoraSectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="LOGIN" />
+
+                    <EditText
+                        android:id="@+id/et_student_email"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Email"
+                        android:inputType="textEmailAddress"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="email" />
+
+                    <EditText
+                        android:id="@+id/et_student_password"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Password"
+                        android:inputType="textPassword"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="password" />
+
+                    <Button
+                        android:id="@+id/btn_student_login"
+                        style="@style/LumoraPillButton.Primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Student Login" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="?attr/lumoraHairline" />
+
+                    <TextView
+                        style="@style/LumoraSectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="NEW STUDENT · CREATE ACCOUNT" />
+
+                    <EditText
+                        android:id="@+id/et_student_name"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Full name"
+                        android:inputType="textPersonName" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/et_student_grade"
+                            style="@style/LumoraInput"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:hint="Grade (e.g., 11)"
+                            android:inputType="text" />
+
+                        <EditText
+                            android:id="@+id/et_student_section"
+                            style="@style/LumoraInput"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:hint="Section (e.g., A)"
+                            android:inputType="text" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btn_student_signup"
+                        style="@style/LumoraPillButton.Outline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Create Student Account" />
+                </LinearLayout>
+
+                <!-- Teacher form -->
+                <LinearLayout
+                    android:id="@+id/form_teacher"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Teacher Login"
-                    android:textColor="@android:color/white"
-                    android:background="@drawable/btn_primary"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btn_teacher_apply"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Apply as Teacher (Pending Approval)"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline" />
-            </LinearLayout>
-
-            <!-- Supervisor form -->
-            <LinearLayout
-                android:id="@+id/form_supervisor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:background="@color/card_bg_light"
-                android:visibility="gone"
-                android:layout_marginBottom="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Supervisor Console"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="4dp" />
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp"
+                    android:visibility="gone">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Restricted to verified supervisor accounts. No public sign-up."
-                    android:textColor="@color/text_secondary_light"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="8dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                <EditText
-                    android:id="@+id/et_supervisor_email"
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_teacher"
+                            app:tint="?attr/lumoraPrimary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:text="Teacher Workspace"
+                            android:textColor="?attr/lumoraInk"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="14dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Sign in if you are approved, or apply below. New applications are reviewed by a supervisor."
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        style="@style/LumoraSectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="LOGIN" />
+
+                    <EditText
+                        android:id="@+id/et_teacher_email"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Email"
+                        android:inputType="textEmailAddress"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="email" />
+
+                    <EditText
+                        android:id="@+id/et_teacher_password"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Password"
+                        android:inputType="textPassword"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="password" />
+
+                    <Button
+                        android:id="@+id/btn_teacher_login"
+                        style="@style/LumoraPillButton.Primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Teacher Login" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="?attr/lumoraHairline" />
+
+                    <TextView
+                        style="@style/LumoraSectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="NEW TEACHER · APPLY" />
+
+                    <EditText
+                        android:id="@+id/et_teacher_name"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Full name"
+                        android:inputType="textPersonName" />
+
+                    <EditText
+                        android:id="@+id/et_teacher_quals"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Qualifications / notes"
+                        android:inputType="textMultiLine" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Subjects you can teach"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:id="@+id/container_subject_choices"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="vertical" />
+
+                    <Button
+                        android:id="@+id/btn_teacher_apply"
+                        style="@style/LumoraPillButton.Outline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Apply as Teacher (Pending Approval)" />
+                </LinearLayout>
+
+                <!-- Supervisor form -->
+                <LinearLayout
+                    android:id="@+id/form_supervisor"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Supervisor email"
-                    android:inputType="textEmailAddress"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp"
+                    android:visibility="gone">
 
-                <EditText
-                    android:id="@+id/et_supervisor_password"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Password"
-                    android:inputType="textPassword"
-                    android:textColor="?attr/colorPrimary"
-                    android:textColorHint="@color/text_secondary_light"
-                    android:minHeight="48dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btn_supervisor_login"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Supervisor Login"
-                    android:textColor="@android:color/white"
-                    android:background="@drawable/btn_primary"
-                    android:textStyle="bold" />
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_shield"
+                            app:tint="?attr/lumoraPrimary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/lexend_semibold"
+                            android:text="Supervisor Console"
+                            android:textColor="?attr/lumoraInk"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="14dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Restricted to verified supervisor accounts. No public sign-up."
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/et_supervisor_email"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Supervisor email"
+                        android:inputType="textEmailAddress"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="email" />
+
+                    <EditText
+                        android:id="@+id/et_supervisor_password"
+                        style="@style/LumoraInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Password"
+                        android:inputType="textPassword"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="password" />
+
+                    <Button
+                        android:id="@+id/btn_supervisor_login"
+                        style="@style/LumoraPillButton.Primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Supervisor Login" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_toggle_mode"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Having trouble? Tap for help"
-                android:textColor="@color/text_secondary_light"
-                android:textSize="12sp"
-                android:layout_gravity="center_horizontal" />
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/lexend_regular"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Having trouble signing in? Tap for help"
+                android:textColor="?attr/lumoraInkSecondary"
+                android:textSize="12sp" />
 
             <ProgressBar
                 android:id="@+id/progress_auth"
@@ -369,10 +658,6 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:visibility="gone" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="24dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

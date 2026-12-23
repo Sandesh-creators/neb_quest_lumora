@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/android:windowBackground">
+    android:background="?attr/lumoraCanvas">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/nav_student"
+        android:clipToPadding="false"
         android:fillViewport="true"
         android:scrollbars="none">
 
@@ -15,74 +17,390 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Progress &amp; Settings"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
+                android:fontFamily="@font/lexend_bold"
+                android:text="Progress"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="26sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="20dp"
+                android:fontFamily="@font/lexend_regular"
+                android:text="Your learning journey, mastery &amp; achievements"
+                android:textColor="?attr/lumoraInkSecondary"
+                android:textSize="13sp" />
+
+            <!-- Overall mastery ring -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="18dp">
+
+                <FrameLayout
+                    android:layout_width="96dp"
+                    android:layout_height="96dp">
+
+                    <com.lumora.learning.common.RingView
+                        android:id="@+id/ring_overall"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <TextView
+                        android:id="@+id/tv_ring_percent"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="@font/lexend_bold"
+                        android:gravity="center"
+                        android:text="0%"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="20sp" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_overall_mastery_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Overall Mastery"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/tv_overall_mastery_sub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Complete lessons and quizzes to grow your mastery."
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
 
             <!-- Overall stats -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="20dp"
+                android:orientation="horizontal">
 
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="12dp" android:background="@color/card_bg_light" android:gravity="center" android:layout_marginEnd="4dp">
-                    <TextView android:id="@+id/tv_overall_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/colorPrimary" android:textSize="22sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Streak" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_flame"
+                        app:tint="?attr/lumoraAccent" />
+
+                    <TextView
+                        android:id="@+id/tv_overall_streak"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/lexend_bold"
+                        android:text="0"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Day Streak"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="11sp" />
                 </LinearLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="12dp" android:background="@color/card_bg_light" android:gravity="center" android:layout_marginHorizontal="4dp">
-                    <TextView android:id="@+id/tv_overall_points" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/accent_secondary" android:textSize="22sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Points" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_star"
+                        app:tint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:id="@+id/tv_overall_points"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/lexend_bold"
+                        android:text="0"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Points"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="11sp" />
                 </LinearLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="12dp" android:background="@color/card_bg_light" android:gravity="center" android:layout_marginStart="4dp">
-                    <TextView android:id="@+id/tv_overall_lessons" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/accent_success" android:textSize="22sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lessons" android:textColor="@color/text_secondary_light" android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_lesson"
+                        app:tint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:id="@+id/tv_overall_lessons"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/lexend_bold"
+                        android:text="0"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_regular"
+                        android:text="Lessons"
+                        android:textColor="?attr/lumoraInkSecondary"
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subject Mastery" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
-            <LinearLayout android:id="@+id/container_mastery" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="14dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/lexend_semibold"
+                android:text="Subject Mastery"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="18sp" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quiz Attempt History" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
-            <LinearLayout android:id="@+id/container_attempts" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="14dp" />
+            <LinearLayout
+                android:id="@+id/container_mastery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Achievements" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
-            <LinearLayout android:id="@+id/container_achievements" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="14dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/lexend_semibold"
+                android:text="Quiz Attempt History"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="18sp" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Accessibility &amp; Theme" android:textColor="?attr/colorPrimary" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+            <LinearLayout
+                android:id="@+id/container_attempts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical" />
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/card_bg_light" android:padding="12dp" android:layout_marginBottom="12dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Text-to-Speech (optional)" android:textColor="?attr/colorPrimary" android:textSize="15sp" android:textStyle="bold" />
-                    <CheckBox android:id="@+id/cb_tts_quick" android:layout_width="wrap_content" android:layout_height="48dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/lexend_semibold"
+                android:text="Achievements"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="18sp" />
+
+            <LinearLayout
+                android:id="@+id/container_achievements"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/lexend_semibold"
+                android:text="Accessibility &amp; Theme"
+                android:textColor="?attr/lumoraInk"
+                android:textSize="18sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_speaker"
+                        app:tint="?attr/lumoraPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:text="Text-to-Speech (optional)"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="15sp" />
+
+                    <CheckBox
+                        android:id="@+id/cb_tts_quick"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp" />
                 </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
-                    <Button android:id="@+id/btn_theme_quick" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:textSize="12sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Theme" />
-                    <Button android:id="@+id/btn_contrast_quick" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginHorizontal="4dp" android:textSize="12sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Contrast" />
-                    <Button android:id="@+id/btn_motion_quick" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginStart="4dp" android:textSize="12sp" android:textColor="?attr/colorPrimary" android:background="@drawable/btn_outline" android:text="Motion" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_theme_quick"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_tonal"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:minHeight="44dp"
+                        android:stateListAnimator="@null"
+                        android:text="Theme"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/lumoraOnPrimaryContainer"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btn_contrast_quick"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_tonal"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:minHeight="44dp"
+                        android:stateListAnimator="@null"
+                        android:text="Contrast"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/lumoraOnPrimaryContainer"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btn_motion_quick"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_tonal"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:minHeight="44dp"
+                        android:stateListAnimator="@null"
+                        android:text="Motion"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/lumoraOnPrimaryContainer"
+                        android:textSize="11sp" />
                 </LinearLayout>
-                <Button android:id="@+id/btn_open_settings" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="Open Full Settings (text size, spacing, cache)" android:textSize="13sp" android:textColor="@android:color/white" android:background="@drawable/btn_primary" />
+
+                <Button
+                    android:id="@+id/btn_open_settings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/btn_primary"
+                    android:fontFamily="@font/lexend_semibold"
+                    android:minHeight="48dp"
+                    android:stateListAnimator="@null"
+                    android:text="Open Full Settings"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/lumoraOnPrimary"
+                    android:textSize="13sp" />
             </LinearLayout>
 
-            <TextView android:id="@+id/tv_offline_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_secondary_light" android:textSize="12sp" android:layout_marginBottom="12dp" />
+            <TextView
+                android:id="@+id/tv_offline_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_tonal"
+                android:fontFamily="@font/lexend_regular"
+                android:padding="12dp"
+                android:textColor="?attr/lumoraInkSecondary"
+                android:textSize="12sp" />
 
             <Button
                 android:id="@+id/btn_signout"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="Sign Out"
-                android:textColor="@color/accent_warning"
+                android:layout_height="wrap_content"
                 android:background="@drawable/btn_outline"
+                android:fontFamily="@font/lexend_semibold"
+                android:minHeight="52dp"
+                android:stateListAnimator="@null"
+                android:text="Sign Out"
+                android:textAllCaps="false"
+                android:textColor="?attr/lumoraInk"
                 android:textStyle="bold" />
-
-            <View android:layout_width="match_parent" android:layout_height="24dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -91,5 +409,8 @@
         layout="@layout/nav_student"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true" />
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp" />
 </RelativeLayout>

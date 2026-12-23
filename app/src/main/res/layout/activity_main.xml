@@ -35,7 +35,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Ready to learn something new today?"
-                    android:textColor="@color/text_secondary_light"
+                    android:textColor="?attr/lumoraInkSecondary"
                     android:textSize="14sp"
                     android:layout_marginTop="4dp" />
             </LinearLayout>
@@ -44,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="16dp"
-                android:background="@color/divider_light" />
+                android:background="?attr/lumoraHairline" />
 
             <!-- Stats Row -->
             <LinearLayout
@@ -59,7 +59,7 @@
                     android:layout_weight="1"
                     android:orientation="vertical"
                     android:padding="16dp"
-                    android:background="@color/card_bg_light"
+                    android:background="?attr/lumoraCard"
                     android:gravity="center">
 
                     <TextView
@@ -74,7 +74,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Streak"
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -84,14 +84,14 @@
                     android:layout_weight="1"
                     android:orientation="vertical"
                     android:padding="16dp"
-                    android:background="@color/card_bg_light"
+                    android:background="?attr/lumoraCard"
                     android:gravity="center">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="150"
-                        android:textColor="@color/accent_secondary"
+                        android:textColor="?attr/lumoraPrimary"
                         android:textSize="24sp"
                         android:textStyle="bold" />
 
@@ -99,7 +99,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Points"
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -142,7 +142,7 @@
                         android:layout_height="48dp"
                         android:layout_marginEnd="8dp"
                         android:text="Chemistry"
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:background="@drawable/subject_tab_unselected"
                         android:textSize="14sp"
                         android:paddingHorizontal="16dp" />
@@ -153,7 +153,7 @@
                         android:layout_height="48dp"
                         android:layout_marginEnd="8dp"
                         android:text="Mathematics"
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:background="@drawable/subject_tab_unselected"
                         android:textSize="14sp"
                         android:paddingHorizontal="16dp" />
@@ -163,7 +163,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:text="Biology"
-                        android:textColor="@color/text_secondary_light"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:background="@drawable/subject_tab_unselected"
                         android:textSize="14sp"
                         android:paddingHorizontal="16dp" />
@@ -228,7 +228,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="16dp"
-                    android:background="@color/card_bg_light"
+                    android:background="?attr/lumoraCard"
                     android:layout_marginBottom="8dp">
 
                     <TextView
@@ -256,7 +256,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Completed 2 days ago"
-                            android:textColor="@color/text_secondary_light"
+                            android:textColor="?attr/lumoraInkSecondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -264,7 +264,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="100%"
-                        android:textColor="@color/accent_success"
+                        android:textColor="?attr/lumoraInk"
                         android:textStyle="bold"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -274,7 +274,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="16dp"
-                    android:background="@color/card_bg_light">
+                    android:background="?attr/lumoraCard">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -301,7 +301,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="In Progress"
-                            android:textColor="@color/text_secondary_light"
+                            android:textColor="?attr/lumoraInkSecondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -309,7 +309,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="65%"
-                        android:textColor="@color/accent_warning"
+                        android:textColor="?attr/lumoraInk"
                         android:textStyle="bold"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -327,7 +327,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_alignParentBottom="true"
-        android:background="@color/surface_light"
+        android:background="?attr/lumoraCard"
         android:elevation="8dp"
         android:orientation="horizontal"
         android:paddingVertical="8dp">
@@ -367,13 +367,13 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_lesson"
-                android:tint="@color/text_secondary_light" />
+                android:tint="?attr/lumoraInkSecondary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Lessons"
-                android:textColor="@color/text_secondary_light"
+                android:textColor="?attr/lumoraInkSecondary"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -389,13 +389,13 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_game"
-                android:tint="@color/text_secondary_light" />
+                android:tint="?attr/lumoraInkSecondary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Games"
-                android:textColor="@color/text_secondary_light"
+                android:textColor="?attr/lumoraInkSecondary"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -411,13 +411,13 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_progress"
-                android:tint="@color/text_secondary_light" />
+                android:tint="?attr/lumoraInkSecondary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Progress"
-                android:textColor="@color/text_secondary_light"
+                android:textColor="?attr/lumoraInkSecondary"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -433,13 +433,13 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_settings"
-                android:tint="@color/text_secondary_light" />
+                android:tint="?attr/lumoraInkSecondary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Settings"
-                android:textColor="@color/text_secondary_light"
+                android:textColor="?attr/lumoraInkSecondary"
                 android:textSize="10sp" />
         </LinearLayout>
     </LinearLayout>

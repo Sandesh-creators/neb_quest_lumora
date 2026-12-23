@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/android:windowBackground">
+    android:background="?attr/lumoraCanvas">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_reader"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         android:fillViewport="true"
         android:scrollbars="none">
 
@@ -15,47 +17,97 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_marginBottom="12dp"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="12dp">
+                android:orientation="horizontal">
 
-                <Button
+                <ImageView
                     android:id="@+id/btn_back"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:text="←"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline"
-                    android:textSize="20sp" />
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Back"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_back"
+                    app:tint="?attr/lumoraInk" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="12dp"
                     android:orientation="vertical">
 
                     <TextView
                         android:id="@+id/tv_material_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_bold"
                         android:text="Study Material"
-                        android:textColor="?attr/colorPrimary"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="22sp" />
 
                     <TextView
                         android:id="@+id/tv_material_meta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_secondary_light"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/lexend_regular"
+                        android:textColor="?attr/lumoraInkSecondary"
                         android:textSize="12sp" />
                 </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/btn_reader_settings"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Reader settings"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_settings"
+                    app:tint="?attr/lumoraInk" />
+            </LinearLayout>
+
+            <!-- TTS pulsing indicator -->
+            <LinearLayout
+                android:id="@+id/indicator_tts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_download_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/iv_tts_indicator"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_speaker"
+                    app:tint="?attr/lumoraPrimary" />
+
+                <TextView
+                    android:id="@+id/tv_tts_indicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/lexend_semibold"
+                    android:text="Reading aloud…"
+                    android:textColor="?attr/lumoraPrimary"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <include
@@ -63,136 +115,167 @@
                 layout="@layout/view_reader_controls"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="16dp" />
 
             <TextView
                 android:id="@+id/tv_material_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="5dp"
                 android:padding="16dp"
-                android:background="@color/card_bg_light"
-                android:textColor="@color/text_secondary_light"
-                android:textSize="16sp"
-                android:lineSpacingExtra="4sp"
-                android:layout_marginBottom="12dp" />
+                android:textColor="?attr/lumoraInk"
+                android:textSize="16sp" />
 
             <ImageView
                 android:id="@+id/iv_material_image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:adjustViewBounds="true"
                 android:contentDescription="Study material image"
-                android:visibility="gone"
-                android:layout_marginBottom="12dp" />
+                android:visibility="gone" />
 
             <LinearLayout
-                android:id="@+id/pdf_controls"
+                android:id="@+id/pdf_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:visibility="gone"
-                android:layout_marginBottom="8dp">
-
-                <Button
-                    android:id="@+id/btn_prev_page"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="◀ Prev"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_page_info"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingHorizontal="10dp"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:text="1 / 1" />
-
-                <Button
-                    android:id="@+id/btn_next_page"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="Next ▶"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/pdf_zoom_row"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                android:layout_marginBottom="8dp">
-
-                <Button
-                    android:id="@+id/btn_zoom_out"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
-                    android:text="Zoom −"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline"
-                    android:textSize="13sp" />
-
-                <Button
-                    android:id="@+id/btn_zoom_in"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="6dp"
-                    android:text="Zoom +"
-                    android:textColor="?attr/colorPrimary"
-                    android:background="@drawable/btn_outline"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <HorizontalScrollView
-                android:id="@+id/pdf_scroll"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:scrollbars="vertical"
-                android:visibility="gone"
-                android:layout_marginBottom="12dp">
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
 
                 <LinearLayout
-                    android:id="@+id/container_pdf"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/pdf_controls"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-            </HorizontalScrollView>
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <Button
+                        android:id="@+id/btn_prev_page"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_outline"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:minHeight="44dp"
+                        android:stateListAnimator="@null"
+                        android:text="◀ Prev"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/lumoraPrimary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tv_page_info"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="1 / 1"
+                        android:textColor="?attr/lumoraInk"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btn_next_page"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_outline"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:minHeight="44dp"
+                        android:stateListAnimator="@null"
+                        android:text="Next ▶"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/lumoraPrimary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/pdf_zoom_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <Button
+                        android:id="@+id/btn_zoom_out"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_tonal"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:minHeight="44dp"
+                        android:stateListAnimator="@null"
+                        android:text="Zoom −"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/lumoraOnPrimaryContainer"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btn_zoom_in"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_tonal"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:minHeight="44dp"
+                        android:stateListAnimator="@null"
+                        android:text="Zoom +"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/lumoraOnPrimaryContainer"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:id="@+id/pdf_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/container_pdf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </HorizontalScrollView>
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btn_open_external"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="Open Externally"
-                android:textColor="?attr/colorPrimary"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:background="@drawable/btn_outline"
-                android:visibility="gone"
-                android:layout_marginBottom="8dp" />
+                android:fontFamily="@font/lexend_semibold"
+                android:minHeight="48dp"
+                android:stateListAnimator="@null"
+                android:text="Open Externally"
+                android:textAllCaps="false"
+                android:textColor="?attr/lumoraPrimary"
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/btn_mark_viewed"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="Mark as Viewed"
-                android:textColor="@android:color/white"
+                android:layout_height="wrap_content"
                 android:background="@drawable/btn_primary"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="28dp" />
+                android:fontFamily="@font/lexend_semibold"
+                android:minHeight="52dp"
+                android:stateListAnimator="@null"
+                android:text="Mark as Viewed"
+                android:textAllCaps="false"
+                android:textColor="?attr/lumoraOnPrimary"
+                android:textSize="15sp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </RelativeLayout>
